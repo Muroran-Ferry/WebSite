@@ -19,10 +19,12 @@
           :gap="16"
         >
           <template #default="{ item }: { item: Photo }">
-            <a class="relative" data-fancybox="gallery" :href="item.src">
-              <NuxtImg
-                class="w-full"
+            <a class="relative block" data-fancybox="gallery" :href="item.src">
+              <img
+                class="h-auto w-full"
                 :src="item.src"
+                :width="item.widthPx"
+                :height="item.heightPx"
                 :alt="`${item.authorAttributions
                   .map((attr) => `${attr.displayName}さん`)
                   .join('，')}が撮影した室蘭フェリーターミナル`"
