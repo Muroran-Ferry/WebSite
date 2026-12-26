@@ -21,7 +21,7 @@ import { ArrowTopRightOnSquareIcon } from '@heroicons/vue/24/outline';
               <dd>
                 <p>3ヶ月前の同日午前9時～</p>
                 <p class="text-sm text-gray-500">
-                  ＜例:初便10月2日乗船予約は7月2日午前9時～＞
+                  ＜例: 10月2日乗船分の予約は7月2日午前9時～＞
                 </p>
               </dd>
             </dl>
@@ -44,7 +44,7 @@ import { ArrowTopRightOnSquareIcon } from '@heroicons/vue/24/outline';
                 <p class="text-sm">
                   受付時間、お支払い方法など詳細は
                   <a
-                    href="https://www.tsugarukaikyo.co.jp/reservation/payment02/"
+                    href="https://www.tsugarukaikyo.co.jp/service/reserve/telephone/"
                     target="_blank"
                     rel="noopener noreferrer"
                     >津軽海峡フェリー公式サイト<ArrowTopRightOnSquareIcon
@@ -73,7 +73,7 @@ import { ArrowTopRightOnSquareIcon } from '@heroicons/vue/24/outline';
                 <p class="text-sm">
                   手順、お支払い方法など詳細は
                   <a
-                    href="https://www.tsugarukaikyo.co.jp/reservation/payment/"
+                    href="https://www.tsugarukaikyo.co.jp/service/reserve/internet/"
                     target="_blank"
                     rel="noopener noreferrer"
                     >津軽海峡フェリー公式サイト<ArrowTopRightOnSquareIcon
@@ -99,7 +99,7 @@ import { ArrowTopRightOnSquareIcon } from '@heroicons/vue/24/outline';
                 <p class="text-sm">
                   注意事項など詳細は
                   <a
-                    href="https://www.tsugarukaikyo.co.jp/reservation/payment03/"
+                    href="https://www.tsugarukaikyo.co.jp/service/reserve/terminal/"
                     target="_blank"
                     rel="noopener noreferrer"
                     >津軽海峡フェリー公式サイト<ArrowTopRightOnSquareIcon
@@ -116,7 +116,7 @@ import { ArrowTopRightOnSquareIcon } from '@heroicons/vue/24/outline';
                 当日受付の場合、混雑具合によってはご乗船いただけない場合がございます。<br />
                 詳細は
                 <a
-                  href="https://www.tsugarukaikyo.co.jp/reservation/embarkation/#minititle_on_the_day"
+                  href="https://www.tsugarukaikyo.co.jp/guide/embarkation/"
                   target="_blank"
                   rel="noopener noreferrer"
                   >津軽海峡フェリー公式サイト<ArrowTopRightOnSquareIcon

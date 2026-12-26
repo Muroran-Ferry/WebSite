@@ -46,7 +46,7 @@ import { ArrowTopRightOnSquareIcon } from '@heroicons/vue/24/outline';
                   >のでご注意ください。<br />
                   スマートチェックインの詳細は
                   <a
-                    href="https://www.tsugarukaikyo.co.jp/reservation/smart_checkin/"
+                    href="https://www.tsugarukaikyo.co.jp/guide/smart_checkin/"
                     target="_blank"
                     rel="noopener noreferrer"
                     >津軽海峡フェリー公式サイト<ArrowTopRightOnSquareIcon
@@ -62,7 +62,7 @@ import { ArrowTopRightOnSquareIcon } from '@heroicons/vue/24/outline';
           <div class="text-sm">
             その他、詳細は
             <a
-              href="https://www.tsugarukaikyo.co.jp/reservation/embarkation/"
+              href="https://www.tsugarukaikyo.co.jp/guide/embarkation/"
               target="_blank"
               rel="noopener noreferrer"
               >津軽海峡フェリー公式サイト<ArrowTopRightOnSquareIcon

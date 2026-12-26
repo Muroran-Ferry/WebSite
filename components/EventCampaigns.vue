@@ -20,28 +20,28 @@
 // refs
 const campaigns = ref([
   {
-    imgSrc: '/blue_grace_campaign.png',
-    title: '新造船ブルーグレイス就航記念割引',
+    imgSrc: '/super_umiwari.png',
+    title: 'マイカーで少人数の旅に「スーパー海割」',
     description:
-      '室蘭～青森航路に新造船ブルーグレイスが就航！2025年7月14日～12月31日の期間限定で、普通車16,000円、軽自動車14,000円の特別価格でご利用いただけます。同乗者は大人2,500円、小児1,250円の追加料金でご乗船可能です。',
-    meta: ['津軽海峡フェリー', '期間限定'],
-    href: 'https://www.tsugarukaikyo.co.jp/guidance/blue_grace-syuukoukinenwaribiki-20250606/',
+      '【2027年3月31日乗船分まで】普通車16,000円、軽自動車14,000円（片道・運転者1名を含む）。同乗者は大人2,500円、小児1,250円の追加料金でご乗船可能です。【2027年4月1日乗船分から】普通車22,000円、軽自動車18,000円、同乗者は大人4,000円、小児2,000円です。スタンダード限定、各便先着順。',
+    meta: ['津軽海峡フェリー'],
+    href: 'https://www.tsugarukaikyo.co.jp/plan/umiwari/superumiwari/',
   },
   {
     imgSrc: '/tsugarukaikyo_umiwari_drive_plus_2023.jpg',
-    title: 'おトクに乗船！5日前までのWEB予約限定プラン「海割ドライブ プラス」',
+    title: 'おトクに乗船！WEB予約限定プラン「海割ドライブ プラス」',
     description:
-      'WEB限定のご予約で、ドライバー以外の同乗者最大7名が利用可能！お一人様でのご利用もOK！定額運賃なので旅行の予算も決めやすくて、便利でおトク！差額をプラスで上等級アップグレードも可能です。',
+      '車1台とドライバーを含め最大8名まで（車の定員以内）の定額運賃です。【2027年3月31日乗船分まで】乗用車22,000円、軽自動車17,000円（片道、5日前まで受付）。【2027年4月1日乗船分から】乗用車27,000円、軽自動車22,500円（片道、カード払いは2日前、コンビニ払いは5日前まで受付）。差額をプラスで上等級アップグレードも可能です。',
     meta: ['津軽海峡フェリー'],
-    href: 'https://www.tsugarukaikyo.co.jp/plan/umiwaridriveplus/',
+    href: 'https://www.tsugarukaikyo.co.jp/plan/umiwari/umiwaridriveplus/',
   },
   {
     imgSrc: '/tsugarukaikyo_umiwari_walk_2023.jpg',
-    title: '徒歩でおトクに乗船！5日前までのWEB予約限定プラン「海割ウォーク」',
+    title: '徒歩でおトクに乗船！WEB予約限定プラン「海割ウォーク」',
     description:
-      '徒歩乗船でおトク。北海道や東北への旅をご検討中の皆さまに、5日前までのWEB予約限定プラン「海割ウォーク」がおすすめ！おトクな金額で、気軽に海峡を渡る旅を。差額をプラスで上等級アップグレードも可能です。',
+      '徒歩（バイク・自転車の同伴可）で乗船する方向けの定額運賃です。【2027年3月31日乗船分まで】大人4,000円、小児2,000円（片道、5日前まで受付）。【2027年4月1日乗船分から】大人5,000円、小児2,500円（片道、カード払いは2日前、コンビニ払いは5日前まで受付）。差額をプラスで上等級アップグレードも可能です。',
     meta: ['津軽海峡フェリー'],
-    href: 'https://www.tsugarukaikyo.co.jp/plan/umiwariwalk/',
+    href: 'https://www.tsugarukaikyo.co.jp/plan/umiwari/umiwariwalk/',
   },
 ]);
 </script>
