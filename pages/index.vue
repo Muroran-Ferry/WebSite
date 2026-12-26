@@ -6,7 +6,7 @@
           <div
             class="flex w-full max-w-xl items-stretch rounded-md bg-white/80 p-4"
           >
-            <header class="px-4 py-2">
+            <header class="flex-none px-4 py-2">
               <h3 class="text-xl font-semibold text-sky-500">運航状況</h3>
             </header>
 
