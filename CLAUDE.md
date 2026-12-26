@@ -74,7 +74,7 @@ This is a Nuxt 3-based website for the Muroran Ferry Terminal (室蘭フェリ�
 2. **Bot Detection**: Uses `isbot` library to conditionally render heavy components like Google Places photos
 3. **Responsive Design**: Mobile-first approach with Tailwind breakpoints
 4. **SEO Optimization**: JSON-LD structured data, Open Graph tags, and proper meta tags
-5. **External Service Integration**: Freshdesk contact widget, Google Maps API, Cloudimage CDN
+5. **External Service Integration**: Freshdesk contact widget, Google Maps API
 
 ### Environment Variables
 
@@ -82,7 +82,7 @@ Required environment variables (see `sample.env`):
 
 - API endpoints: `NUXT_PUBLIC_ANNOUNCEMENT_API_URL`, `NUXT_PUBLIC_SEIRAN_STATUS_API_URL`, etc.
 - Service keys: `NUXT_PUBLIC_GOOGLE_MAPS_API_KEY`, `NUXT_PUBLIC_GTAG_ID`, `NUXT_PUBLIC_ADSENSE_CLIENT_ID`
-- Configuration: `NUXT_PUBLIC_SITE_DESCRIPTION`, `NUXT_PUBLIC_BASE_URL`
+- Configuration: `NUXT_PUBLIC_SITE_DESCRIPTION`
 
 ### Code Conventions
 

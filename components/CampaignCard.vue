@@ -2,8 +2,7 @@
   <div
     class="relative flex flex-col items-center gap-4 rounded-md p-4 shadow sm:flex-row"
   >
-    <NuxtImg
-      provider="cloudimage"
+    <img
       :src="imgSrc"
       :alt="title"
       class="h-24 object-contain sm:w-[12%] sm:max-w-[90px]"
