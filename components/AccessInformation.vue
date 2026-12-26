@@ -14,7 +14,7 @@
     <dl class="not-prose sm:divide-y sm:divide-gray-200">
       <OrganismsAccessItem>
         <template #title>住所</template>
-        〒051-0023 北海道室蘭市⼊江町１番地５０
+        〒051-0023 北海道室蘭市入江町１番地５０
       </OrganismsAccessItem>
 
       <OrganismsAccessItem>
@@ -71,7 +71,7 @@ useJsonld((): [WithContext<BoatTerminal>] => {
         addressLocality: '室蘭市',
         addressRegion: '北海道',
         postalCode: '051-0023',
-        streetAddress: '⼊江町１番地５０',
+        streetAddress: '入江町１番地５０',
       } as PostalAddress,
     },
   ];

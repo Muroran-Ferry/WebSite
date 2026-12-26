@@ -1,5 +1,5 @@
 <template>
-  <PageSection id="tourist-information">
+  <PageSection id="photo-gallery">
     <template #header>フォトギャラリー</template>
     <div class="space-y-4">
       <p class="text-sm text-gray-700">
