@@ -1,7 +1,7 @@
 <template>
   <div class="relative aspect-[800/451] max-h-screen w-full">
     <img
-      src="/ferryterminal.jpg"
+      src="~/assets/images/ferryterminal.jpg"
       width="800"
       height="451"
       fetchpriority="high"
