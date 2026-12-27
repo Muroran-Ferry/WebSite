@@ -31,7 +31,7 @@
   "devDependencies": {
     "@commitlint/cli": "19.4.1",
     "@commitlint/config-conventional": "19.4.1",
-    "@fancyapps/ui": "5.0.36",
+    "@fancyapps/ui": "6.1.15",
     "@googlemaps/js-api-loader": "1.16.8",
     "@headlessui/vue": "1.7.23",
     "@heroicons/vue": "2.2.0",
