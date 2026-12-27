@@ -51,7 +51,7 @@
         <ul role="list" class="list-disc space-y-2 pl-10 pr-4">
           <li>
             <a
-              href="https://www.city.miyako.iwate.jp/sightseeing.html"
+              href="https://www.city.miyako.iwate.jp/gyosei/kanko_bunka_sports/kankojoho/index.html"
               rel="noopener noreferrer"
               target="_blank"
             >
