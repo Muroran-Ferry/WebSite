@@ -162,7 +162,7 @@ const bot = ref(true);
 const fetchStatus = async () => {
   try {
     status.value.loading = true;
-    const data = await $fetch(config.public.SEIRAN_STATUS_API_URL);
+    const data = await $fetch('/api/seiran-status');
     status.value.data = seiranStatus.parse(data);
   } catch (error) {
     status.value.data = null;

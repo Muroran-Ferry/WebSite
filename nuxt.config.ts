@@ -9,11 +9,6 @@ export default defineNuxtConfig({
       SITE_DESCRIPTION: process.env.NUXT_PUBLIC_SITE_DESCRIPTION,
       GTAG_ID: process.env.NUXT_PUBLIC_GTAG_ID,
       ADSENSE_CLIENT_ID: process.env.NUXT_PUBLIC_ADSENSE_CLIENT_ID,
-      ANNOUNCEMENT_API_URL: process.env.NUXT_PUBLIC_ANNOUNCEMENT_API_URL,
-      HOLIDAY_API_URL: process.env.NUXT_PUBLIC_HOLIDAY_API_URL,
-      SEIRAN_PRICE_SCHEDULE_API_URL:
-        process.env.NUXT_PUBLIC_SEIRAN_PRICE_SCHEDULE_API_URL,
-      SEIRAN_STATUS_API_URL: process.env.NUXT_PUBLIC_SEIRAN_STATUS_API_URL,
       FRESHDESK_CONTACT_FORM_WIDGET_ID:
         process.env.NUXT_PUBLIC_FRESHDESK_CONTACT_FORM_WIDGET_ID,
       GOOGLE_MAPS_API_KEY: process.env.NUXT_PUBLIC_GOOGLE_MAPS_API_KEY,
@@ -67,6 +62,17 @@ export default defineNuxtConfig({
   },
 
   eslint: {},
+
+  nitro: {
+    storage: {
+      // お知らせ・祝日・運賃の期間・運航状況（server/utils/siteData.ts で読む）
+      siteData: { driver: 'cloudflareKVBinding', binding: 'SITE_DATA' },
+    },
+    devStorage: {
+      // 手元の開発では KV の代わりにファイルを読む（README.md を参照）
+      siteData: { driver: 'fs', base: './.data/site-data' },
+    },
+  },
 
   webVitals: {
     // provider: '', // auto detectd

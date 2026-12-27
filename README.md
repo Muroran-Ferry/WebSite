@@ -25,6 +25,15 @@ Start the development server on http://localhost:3000
 npm run dev
 ```
 
+お知らせ・祝日・運賃の期間・運航状況は、本番では Cloudflare の KV から読みます。手元では `.data/site-data` のファイルを読むので、必要なら本番のデータを保存しておきます。
+
+```bash
+mkdir -p .data/site-data
+for name in announcements holidays seiran-price-schedules seiran-status; do
+  curl -f "https://muroran-ferry.net/api/$name" -o ".data/site-data/$name"
+done
+```
+
 ## Production
 
 Build the application for production:
