@@ -6,12 +6,19 @@ on:
     - cron: '17 1 * * 1'
   workflow_dispatch:
 
+# 定期実行と手動実行が重なって、同じ issue が 2 件立たないようにする
+concurrency:
+  group: link-check
+  cancel-in-progress: false
+
 jobs:
-  links:
+  check:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      issues: write
+    outputs:
+      exit_code: ${{ steps.lychee.outputs.exit_code }}
+      report: ${{ steps.report.outputs.report }}
 
     steps:
       - name: Checkout repository
@@ -27,20 +34,45 @@ jobs:
           output: links.md
           fail: false
 
-      # 2 はリンク切れあり。開いたままの issue があれば、増やさずに本文を新しい結果に替える
+      - name: Pass the report to the next job
+        id: report
+        run: |
+          delimiter=$(uuidgen)
+          {
+            echo "report<<$delimiter"
+            cat links.md
+            echo
+            echo "$delimiter"
+          } >> "$GITHUB_OUTPUT"
+
+      # 0 と 2 のほかは、サイトを開けないなどでチェックできていないので、失敗にする
+      - name: Fail if the check did not run
+        if: steps.lychee.outputs.exit_code != 0 && steps.lychee.outputs.exit_code != 2
+        run: exit 1
+
+  # issue を書く権限は、外のアクションを動かさないこのジョブだけに渡す
+  # exit_code の 2 はリンク切れあり。開いたままの issue があれば、増やさずに本文を新しい結果に替える
+  report:
+    needs: check
+    if: needs.check.outputs.exit_code == 2
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+
+    steps:
       - name: Report broken links
-        if: steps.lychee.outputs.exit_code == 2
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           TITLE: サイトのリンク切れが見つかりました
+          REPORT: ${{ needs.check.outputs.report }}
         run: |
           {
             echo '週 1 回のチェックで、開けないリンクが見つかりました。相手のサイトの一時的な不調のこともあるので、直す前にブラウザで開いて確かめてください。'
             echo
             echo '直したらこの issue を閉じてください。開いたままなら、次のチェックで切れたリンクが見つかったときに、この本文が新しい結果に替わります。'
             echo
-            cat links.md
+            echo "$REPORT"
           } > issue.md
           # gh issue list --app は検索の反映が遅れて見落とすことがあるので、API で直接探す
           number=$(gh api -X GET "repos/$GH_REPO/issues" -f state=open -f creator='github-actions[bot]' -f per_page=100 --jq 'map(select(.title == env.TITLE))[0].number // empty')
@@ -49,8 +81,3 @@ jobs:
           else
             gh issue create --title "$TITLE" --body-file issue.md
           fi
-
-      # 0 と 2 のほかは、サイトを開けないなどでチェックできていないので、失敗にする
-      - name: Fail if the check did not run
-        if: steps.lychee.outputs.exit_code != 0 && steps.lychee.outputs.exit_code != 2
-        run: exit 1
