@@ -1,0 +1,24 @@
+# https://lefthook.dev/configuration/
+# pnpm install で Git のフックに入る。自動では直さないので、止まったら pnpm lintfix で直す
+pre-commit:
+  parallel: true
+  commands:
+    protect-master:
+      only:
+        - ref: master
+      run: echo "master には直接コミットできません。ブランチを作ってください" && exit 1
+    eslint:
+      glob: '*.{js,mjs,ts,vue}'
+      run: pnpm exec eslint --no-warn-ignored {staged_files}
+    stylelint:
+      glob: '*.{css,scss,sass,html,vue}'
+      run: pnpm exec stylelint --ignore-path .gitignore {staged_files}
+    prettier:
+      run: pnpm exec prettier --check --ignore-unknown {staged_files}
+    # typos は npm にないので各自で入れる（例: brew install typos-cli）。なければ飛ばし、CI で確かめる
+    typos:
+      glob: '*.{js,mjs,ts,vue,css,json,md,yml,yaml}'
+      exclude:
+        - pnpm-lock.yaml
+        - '.vscode/**' # 拡張機能の ID は綴りではない
+      run: if command -v typos >/dev/null; then typos {staged_files}; else echo "typos not found, skipped"; fi
