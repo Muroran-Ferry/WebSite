@@ -32,7 +32,7 @@ jobs:
         id: lychee
         uses: lycheeverse/lychee-action@v2.9.0
         with:
-          args: --verbose --no-progress ./shiken.md
+          args: --verbose --no-progress https://muroran-ferry.net/shiken-404
           output: links.md
           fail: false
 
