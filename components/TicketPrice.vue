@@ -16,9 +16,9 @@
           </p>
 
           <SeiranPriceSchedule
-            v-if="!priceSchedules.loading && priceSchedules.data.length > 0"
+            v-if="priceSchedules.length > 0"
             class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3 sm:items-stretch"
-            :price-schedules="priceSchedules.data"
+            :price-schedules="priceSchedules"
           />
 
           <!-- 臨時運休 -->
@@ -27,12 +27,10 @@
 
           <PriceClassCalendar
             v-if="
-              !priceSchedules.loading &&
-              priceSchedules.data.length > 0 &&
-              calendarStartDate <= calendarEndDate
+              priceSchedules.length > 0 && calendarStartDate <= calendarEndDate
             "
             class="mt-8"
-            :price-schedules="priceSchedules.data"
+            :price-schedules="priceSchedules"
             :start-date="calendarStartDate"
             :end-date="calendarEndDate"
             :color="{
@@ -209,33 +207,35 @@ import type { PriceSchedule } from '~/schemas/price_schedule_schema';
 
 const config = useRuntimeConfig();
 
-// refs
-const priceSchedules = ref({
-  loading: true,
-  data: [] as PriceSchedule[],
+const { data, status } = await useLazyFetch(
+  config.public.SEIRAN_PRICE_SCHEDULE_API_URL
+);
+
+/**
+ * 運賃の期間（サイト内の移動では、データが届く前に表示が始まる）
+ */
+const priceSchedules = computed((): PriceSchedule[] => {
+  if (!data.value && ['idle', 'pending'].includes(status.value)) {
+    return [];
+  }
+
+  const result = priceScheduleSchema.array().safeParse(data.value);
+  if (!result.success) {
+    console.error(result.error);
+    return [];
+  }
+  return result.data;
 });
 
-try {
-  priceSchedules.value.loading = true;
-  const { data } = await useLazyFetch(
-    config.public.SEIRAN_PRICE_SCHEDULE_API_URL
-  );
-  priceSchedules.value.data = priceScheduleSchema.array().parse(data.value);
-} catch (error) {
-  console.error(error);
-} finally {
-  priceSchedules.value.loading = false;
-}
-
 const maxPriceScheduleEndDate = computed(() => {
-  if (priceSchedules.value.data.length === 0) {
+  if (priceSchedules.value.length === 0) {
     return cdate(0);
   }
 
   return cdate(
     Math.max.apply(
       null,
-      priceSchedules.value.data.map((priceSchedule) => {
+      priceSchedules.value.map((priceSchedule) => {
         return priceSchedule.endDate.getTime();
       })
     )

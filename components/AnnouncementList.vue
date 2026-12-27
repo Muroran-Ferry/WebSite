@@ -1,9 +1,9 @@
 <template>
-  <div v-if="announcements.loading">読み込み中...</div>
-  <div v-else-if="announcements.data.length === 0">お知らせはありません</div>
+  <div v-if="isLoading">読み込み中...</div>
+  <div v-else-if="announcements.length === 0">お知らせはありません</div>
   <div v-else class="space-y-1" role="list">
     <AnnouncementItem
-      v-for="(announcement, i) in announcements.data"
+      v-for="(announcement, i) in announcements"
       :key="i"
       :announcement="announcement"
       role="listitem"
@@ -18,19 +18,29 @@ import type { Announcement } from '~/schemas/announcement_schema';
 
 const config = useRuntimeConfig();
 
-// refs
-const announcements = ref({
-  loading: false,
-  data: [] as Announcement[],
+const { data, status } = await useLazyFetch(config.public.ANNOUNCEMENT_API_URL);
+
+// computed
+/**
+ * 読み込み中かどうか（サイト内の移動では、データが届く前に表示が始まる）
+ */
+const isLoading = computed(() => {
+  return !data.value && ['idle', 'pending'].includes(status.value);
 });
 
-try {
-  announcements.value.loading = true;
-  const { data } = await useLazyFetch(config.public.ANNOUNCEMENT_API_URL);
-  announcements.value.data = announcementSchema.array().parse(data.value);
-} catch (error) {
-  console.error(error);
-} finally {
-  announcements.value.loading = false;
-}
+/**
+ * お知らせ
+ */
+const announcements = computed((): Announcement[] => {
+  if (isLoading.value) {
+    return [];
+  }
+
+  const result = announcementSchema.array().safeParse(data.value);
+  if (!result.success) {
+    console.error(result.error);
+    return [];
+  }
+  return result.data;
+});
 </script>
