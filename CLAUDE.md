@@ -62,6 +62,7 @@ This is a Nuxt 3-based website for the Muroran Ferry Terminal (室蘭フェリ�
   - `announcement_schema.ts`: Service announcements
   - `holiday_schema.ts`: Holiday calendar data
   - `price_schedule_schema.ts`: Pricing schedule data
+- **Server routes** (`/server/api`): Fetch announcements, holidays and pricing on the server, because the upstream API refuses direct requests from browsers (403)
 
 #### Plugins
 

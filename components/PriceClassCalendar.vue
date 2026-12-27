@@ -54,8 +54,6 @@ interface Props {
 
 const props = withDefaults(defineProps<Props>(), {});
 
-const config = useRuntimeConfig();
-
 // refs
 /**
  * 省略表示するかどうか
@@ -63,7 +61,7 @@ const config = useRuntimeConfig();
 const isOmitted = ref(true);
 
 // fetch
-const { data, status } = await useLazyFetch(config.public.HOLIDAY_API_URL);
+const { data, status } = await useLazyFetch('/api/holidays');
 
 // computed
 /**

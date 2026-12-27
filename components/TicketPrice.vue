@@ -205,11 +205,7 @@ import { seiranFares } from '~/constants/seiran_fares';
 import { priceScheduleSchema } from '~/schemas/price_schedule_schema';
 import type { PriceSchedule } from '~/schemas/price_schedule_schema';
 
-const config = useRuntimeConfig();
-
-const { data, status } = await useLazyFetch(
-  config.public.SEIRAN_PRICE_SCHEDULE_API_URL
-);
+const { data, status } = await useLazyFetch('/api/seiran-price-schedules');
 
 /**
  * 運賃の期間（サイト内の移動では、データが届く前に表示が始まる）
