@@ -15,7 +15,7 @@
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
-    "prepare": "lefthook install --reset-hooks-path",
+    "prepare": "git config --local --unset core.hooksPath '^\\.husky/_$'; lefthook install || echo 'lefthook のフックは入っていません（理由は上の表示）'",
     "postinstall": "nuxt prepare"
   },
   "devDependencies": {
