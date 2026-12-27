@@ -22,3 +22,7 @@ pre-commit:
         - pnpm-lock.yaml
         - '.vscode/**' # 拡張機能の ID は綴りではない
       run: if command -v typos >/dev/null; then typos {staged_files}; else echo "typos not found, skipped"; fi
+commit-msg:
+  commands:
+    commitlint:
+      run: pnpm exec commitlint --edit {1}
