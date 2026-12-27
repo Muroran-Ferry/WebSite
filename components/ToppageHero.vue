@@ -1,9 +1,10 @@
 <template>
   <div class="relative aspect-[800/451] max-h-screen w-full">
-    <NuxtImg
-      preload
-      provider="cloudimage"
-      src="/ferryterminal.jpg"
+    <img
+      src="~/assets/images/ferryterminal.jpg"
+      width="800"
+      height="451"
+      fetchpriority="high"
       alt="室蘭フェリーターミナル"
       class="h-full w-full object-cover"
     />
