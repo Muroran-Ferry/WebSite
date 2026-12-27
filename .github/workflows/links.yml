@@ -5,6 +5,8 @@ on:
     # 毎週月曜 10:17（日本時間）。毎時 0 分は GitHub が混み合うので避ける
     - cron: '17 1 * * 1'
   workflow_dispatch:
+  push:
+    branches: [tmp/link-check-run]
 
 # 定期実行と手動実行が重なって、同じ issue が 2 件立たないようにする
 concurrency:
@@ -30,7 +32,7 @@ jobs:
         id: lychee
         uses: lycheeverse/lychee-action@v2.9.0
         with:
-          args: --verbose --no-progress https://muroran-ferry.net/ https://muroran-ferry.net/sitepolicy
+          args: --verbose --no-progress ./shiken.md
           output: links.md
           fail: false
 
@@ -64,7 +66,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          TITLE: サイトのリンク切れが見つかりました
+          TITLE: 【試し】サイトのリンク切れが見つかりました
           REPORT: ${{ needs.check.outputs.report }}
         run: |
           {
