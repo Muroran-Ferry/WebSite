@@ -1,0 +1,56 @@
+name: Link Check
+
+on:
+  schedule:
+    # 毎週月曜 10:17（日本時間）。毎時 0 分は GitHub が混み合うので避ける
+    - cron: '17 1 * * 1'
+  workflow_dispatch:
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      # 公開中のページを見るので、コードにないお知らせのリンクも対象になる。ページを増やしたらここに足す
+      # 除外するサイトなどの設定は lychee.toml
+      - name: Check links
+        id: lychee
+        uses: lycheeverse/lychee-action@v2.9.0
+        with:
+          args: --verbose --no-progress https://muroran-ferry.net/ https://muroran-ferry.net/sitepolicy
+          output: links.md
+          fail: false
+
+      # 2 はリンク切れあり。開いたままの issue があれば、増やさずに本文を新しい結果に替える
+      - name: Report broken links
+        if: steps.lychee.outputs.exit_code == 2
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TITLE: サイトのリンク切れが見つかりました
+        run: |
+          {
+            echo '週 1 回のチェックで、開けないリンクが見つかりました。相手のサイトの一時的な不調のこともあるので、直す前にブラウザで開いて確かめてください。'
+            echo
+            echo '直したらこの issue を閉じてください。開いたままなら、次のチェックで切れたリンクが見つかったときに、この本文が新しい結果に替わります。'
+            echo
+            cat links.md
+          } > issue.md
+          # gh issue list --app は検索の反映が遅れて見落とすことがあるので、API で直接探す
+          number=$(gh api -X GET "repos/$GH_REPO/issues" -f state=open -f creator='github-actions[bot]' -f per_page=100 --jq 'map(select(.title == env.TITLE))[0].number // empty')
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file issue.md
+          else
+            gh issue create --title "$TITLE" --body-file issue.md
+          fi
+
+      # 0 と 2 のほかは、サイトを開けないなどでチェックできていないので、失敗にする
+      - name: Fail if the check did not run
+        if: steps.lychee.outputs.exit_code != 0 && steps.lychee.outputs.exit_code != 2
+        run: exit 1

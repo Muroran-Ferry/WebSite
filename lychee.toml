@@ -1,0 +1,17 @@
+# https://lychee.cli.rs/guides/config/
+# リンク切れチェック（.github/workflows/links.yml）の設定
+
+# 相手のサイトに負担をかけないよう、同じサイトには 1 件ずつ間をあけて見に行き、再試行は 1 回だけにする
+host_concurrency = 1
+host_request_interval = '2s'
+max_retries = 1
+retry_wait_time = 10
+
+# ページ内の行き先（#fare_6m など）がなくなっていないかも見る
+include_fragments = 'anchor-only'
+
+# 見に行かないもの（正規表現）。アクセスを断られたサイトも、名乗り（User-Agent）を変えて通さず、ここに足して外す
+exclude = [
+  # 広告のスクリプト。リンクではない
+  '^https://pagead2\.googlesyndication\.com/',
+]
