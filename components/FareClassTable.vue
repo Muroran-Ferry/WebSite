@@ -3,9 +3,15 @@
     <thead>
       <tr>
         <th class="px-2 py-1 text-left">{{ heading }}</th>
-        <th class="bg-orange-300 px-2 py-1 text-center">A期間</th>
-        <th class="bg-sky-300 px-2 py-1 text-center">B期間</th>
-        <th class="bg-lime-300 px-2 py-1 text-center">C期間</th>
+        <th class="whitespace-nowrap bg-orange-300 px-2 py-1 text-center">
+          A期間
+        </th>
+        <th class="whitespace-nowrap bg-sky-300 px-2 py-1 text-center">
+          B期間
+        </th>
+        <th class="whitespace-nowrap bg-lime-300 px-2 py-1 text-center">
+          C期間
+        </th>
       </tr>
     </thead>
     <tbody>
@@ -14,13 +20,13 @@
           {{ row.label }}
           <span v-if="row.note" class="text-xs">{{ row.note }}</span>
         </th>
-        <td class="bg-orange-100 px-2 py-1 text-center">
+        <td class="whitespace-nowrap bg-orange-100 px-2 py-1 text-center">
           {{ formatYen(row.fares[0]) }}
         </td>
-        <td class="bg-sky-100 px-2 py-1 text-center">
+        <td class="whitespace-nowrap bg-sky-100 px-2 py-1 text-center">
           {{ formatYen(row.fares[1]) }}
         </td>
-        <td class="bg-lime-100 px-2 py-1 text-center">
+        <td class="whitespace-nowrap bg-lime-100 px-2 py-1 text-center">
           {{ formatYen(row.fares[2]) }}
         </td>
       </tr>

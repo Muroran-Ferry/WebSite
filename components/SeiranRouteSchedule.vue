@@ -80,25 +80,31 @@ const notes = ref([
 const suspensions = [
   {
     title: '年末年始の運休（2026年12月29日～2027年1月4日）',
-    description: '日付は出発日です。',
-    columns: [
-      '12/29（火）',
-      '12/30（水）～1/3（日）',
-      '1/4（月）',
-      '1/5（火）',
-    ],
     rows: [
-      { label: '2 (室蘭発 20:50)', cells: ['休', '休', '○', '○'] },
-      { label: '1 (青森発 10:40)', cells: ['○', '休', '休', '○'] },
+      { dates: ['12/29（火）'], fromMuroran: '運休', fromAomori: '運航' },
+      {
+        dates: ['12/30（水）', '～1/3（日）'],
+        fromMuroran: '運休',
+        fromAomori: '運休',
+      },
+      { dates: ['1/4（月）'], fromMuroran: '運航', fromAomori: '運休' },
+      { dates: ['1/5（火）'], fromMuroran: '運航', fromAomori: '運航' },
     ],
   },
   {
     title: '船舶法定検査による運休（2027年3月28日～4月9日）',
-    description: '日付は出発日です。',
-    columns: ['3/28（日）', '3/29（月）～4/9（金）', '4/10（土）'],
     rows: [
-      { label: '2 (室蘭発 20:50)', cells: ['休', '休', '○'] },
-      { label: '1 (青森発 10:40)', cells: ['○', '休', '○（10:45発）'] },
+      { dates: ['3/28（日）'], fromMuroran: '運休', fromAomori: '運航' },
+      {
+        dates: ['3/29（月）', '～4/9（金）'],
+        fromMuroran: '運休',
+        fromAomori: '運休',
+      },
+      {
+        dates: ['4/10（土）'],
+        fromMuroran: '運航',
+        fromAomori: '運航（10:45発）',
+      },
     ],
   },
 ];

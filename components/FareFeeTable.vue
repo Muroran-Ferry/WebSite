@@ -6,7 +6,9 @@
           {{ row.label }}
           <span v-if="row.note" class="text-xs">{{ row.note }}</span>
         </th>
-        <td class="px-2 py-1">{{ row.fee.toLocaleString('ja-JP') }}</td>
+        <td class="whitespace-nowrap px-2 py-1">
+          {{ row.fee.toLocaleString('ja-JP') }}
+        </td>
       </tr>
     </tbody>
   </table>
