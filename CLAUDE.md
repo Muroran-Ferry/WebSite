@@ -96,5 +96,5 @@ Required environment variables (see `sample.env`):
 ### Git Workflow
 
 - **Pre-commit hooks**: Configured via lefthook (`lefthook.yml`), blocks direct commits to `master` and runs ESLint, Stylelint, Prettier and typos on staged files
-- **Commit conventions**: Follows conventional commits (commitlint is configured but not run by any hook)
+- **Commit conventions**: Follows conventional commits (checked by commitlint in the `commit-msg` hook)
 - **Main branch**: `master` (use for PRs)
