@@ -1,4 +1,5 @@
 <template>
+  <pre>DEBUG {{ status }} / {{ error?.message }} / {{ typeof data }}</pre>
   <div v-if="isLoading">読み込み中...</div>
   <div v-else-if="announcements.length === 0">お知らせはありません</div>
   <div v-else class="space-y-1" role="list">
@@ -18,7 +19,7 @@ import type { Announcement } from '~/schemas/announcement_schema';
 
 const config = useRuntimeConfig();
 
-const { data, status } = await useLazyFetch(config.public.ANNOUNCEMENT_API_URL);
+const { data, status, error } = await useLazyFetch(config.public.ANNOUNCEMENT_API_URL);
 
 // computed
 /**
