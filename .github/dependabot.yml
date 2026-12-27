@@ -1,17 +1,57 @@
-# To get started with Dependabot version updates, you'll need to specify which
-# package ecosystems to update and where the package manifests are located.
-# Please see the documentation for all configuration options:
-# https://docs.github.com/github/administering-a-repository/configuration-options-for-dependency-updates
+# https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference
 
 version: 2
 updates:
   - package-ecosystem: npm
-    directory: '/' # Location of package manifests
+    directory: '/'
     schedule:
-      interval: 'daily'
-    target-branch: master
+      interval: weekly
+      day: monday
+      time: '09:00'
+      timezone: Asia/Tokyo
+    # 公開から 7 日たった版だけを対象にする（セキュリティの更新には適用されない）
+    cooldown:
+      default-days: 7
+    # 上から順に、最初に当てはまったグループに入る。メジャー更新はグループに入れず、1 件ずつの PR にする
+    groups:
+      lint:
+        patterns:
+          - '@commitlint/*'
+          - '@nuxt/eslint'
+          - eslint
+          - eslint-*
+          - postcss-html
+          - prettier
+          - prettier-*
+          - stylelint
+          - stylelint-*
+        update-types: [minor, patch]
+      nuxt:
+        patterns:
+          - nuxt
+          - nuxt-*
+          - '@nuxt/*'
+          - '@nuxtjs/*'
+        update-types: [minor, patch]
+      others:
+        patterns: ['*']
+        update-types: [minor, patch]
+    ignore:
+      # Nuxt 4 への移行は、Dependabot に任せず別に行う
+      - dependency-name: nuxt
+        update-types: ['version-update:semver-major']
+      # Node.js のメジャーバージョン（.node-version）に合わせる
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions
-    directory: '/' # Location of package manifests
+    directory: '/'
     schedule:
-      interval: 'daily'
-    target-branch: master
+      interval: weekly
+      day: monday
+      time: '09:00'
+      timezone: Asia/Tokyo
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ['*']
