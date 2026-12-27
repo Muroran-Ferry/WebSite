@@ -6,7 +6,7 @@
           <div
             class="flex w-full max-w-xl items-stretch rounded-md bg-white/80 p-4"
           >
-            <header class="px-4 py-2">
+            <header class="flex-none px-4 py-2">
               <h3 class="text-xl font-semibold text-sky-500">運航状況</h3>
             </header>
 
@@ -15,6 +15,11 @@
                 class="not-prose inline-flex items-center px-4 py-2"
                 :status="status"
               />
+              <template #fallback>
+                <div class="inline-flex items-center px-4 py-2 text-gray-500">
+                  読み込み中...
+                </div>
+              </template>
             </ClientOnly>
           </div>
 
@@ -49,11 +54,16 @@
               class="not-prose inline-flex items-center px-4 py-2"
               :status="status"
             />
+            <template #fallback>
+              <div class="inline-flex items-center px-4 py-2 text-gray-500">
+                読み込み中...
+              </div>
+            </template>
           </ClientOnly>
         </div>
       </section>
 
-      <PageSection id="schedule">
+      <PageSection id="announcements">
         <template #header>お知らせ</template>
         <AnnouncementList class="not-prose" />
       </PageSection>
