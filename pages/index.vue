@@ -173,7 +173,36 @@ const fetchStatus = async () => {
 
 // lifecycle
 onMounted(async () => {
+  // TEMP: 確認用。このあと戻す
+  const log: string[] = ['v4'];
+  const t0 = { v: 0 };
+  const add = (m: string) =>
+    log.push(`${Math.round(performance.now() - t0.v)}:${m}`);
+  const orig = window.scrollTo.bind(window);
+  window.scrollTo = ((...args: unknown[]) => {
+    const where = (new Error().stack ?? '').split('\n')[2]?.slice(-28);
+    add(`T${JSON.stringify(args[0])}@${where}`);
+    (orig as (...a: unknown[]) => void)(...args);
+  }) as typeof window.scrollTo;
+  window.addEventListener('popstate', () => add('Pcap'), { capture: true });
+  window.addEventListener('popstate', () => add('Pbub'));
+  let last = 0;
+  window.addEventListener('scroll', () => {
+    if (Math.abs(window.scrollY - last) > 50) {
+      last = window.scrollY;
+      add(`s${Math.round(last)}`);
+    }
+  });
   window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      t0.v = performance.now();
+      add(
+        `Esc y=${Math.round(window.scrollY)} sr=${history.scrollRestoration}`
+      );
+    }
+    if (e.key === 'l') {
+      setTimeout(() => (document.title = log.slice(-14).join(' | ')), 400);
+    }
     if (e.key === 'f') history.forward();
     if (e.key === 'r') location.reload();
     if (e.key === 'b') history.go(-2);
