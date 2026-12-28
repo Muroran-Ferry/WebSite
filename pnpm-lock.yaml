@@ -96,8 +96,8 @@ importers:
         specifier: 0.8.1
         version: 0.8.1(prettier@3.10.3)
       rollup-plugin-webpack-stats:
-        specifier: 1.0.3
-        version: 1.0.3(rollup@4.39.0)
+        specifier: 4.0.3
+        version: 4.0.3(rollup@4.39.0)(vite@5.4.17(@types/node@22.20.8)(terser@5.39.0))
       scroll-hint:
         specifier: 1.2.10
         version: 1.2.10
@@ -4420,6 +4420,21 @@ packages:
     deprecated: Rimraf versions prior to v4 are no longer supported
     hasBin: true
 
+  rollup-plugin-stats@3.0.3:
+    resolution: {integrity: sha512-D1XlF/b0v1XNdLBIOHR6xRpZRHTMZMXyiUD4qor1mVL6mNRA8RZso4KCnTf5bLbKhG5LeRTjS1hsF0VYRP1jGA==}
+    engines: {node: '>=22'}
+    peerDependencies:
+      rolldown: ^1.0.0-beta.0
+      rollup: ^3.0.0 || ^4.0.0
+      vite: ^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0
+    peerDependenciesMeta:
+      rolldown:
+        optional: true
+      rollup:
+        optional: true
+      vite:
+        optional: true
+
   rollup-plugin-visualizer@5.14.0:
     resolution: {integrity: sha512-VlDXneTDaKsHIw8yzJAFWtrzguoJ/LnQ+lMpoVfYJ3jJF4Ihe5oYLAqLklIK/35lgUY+1yEzCkHyZ1j4A5w5fA==}
     engines: {node: '>=18'}
@@ -4433,11 +4448,20 @@ packages:
       rollup:
         optional: true
 
-  rollup-plugin-webpack-stats@1.0.3:
-    resolution: {integrity: sha512-wbsXt9cKRqeZSuzTKPxUfu74KQeAkBrtbSVYGmtppz3pcM2858JmoPcz+UUq/FMqhWQgbE65faV2fLaxgLKImg==}
-    engines: {node: '>=18'}
+  rollup-plugin-webpack-stats@4.0.3:
+    resolution: {integrity: sha512-4iCp2fgKyBel07j6KSa8J2pa1CgmUcsj672cWJyDyhPnxB0DHH/XXocuKUdgfGFraN6fR0rMDJtux0S0y04tkg==}
+    engines: {node: '>=22'}
     peerDependencies:
+      rolldown: ^1.0.0-beta.0
       rollup: ^3.0.0 || ^4.0.0
+      vite: ^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0
+    peerDependenciesMeta:
+      rolldown:
+        optional: true
+      rollup:
+        optional: true
+      vite:
+        optional: true
 
   rollup@4.39.0:
     resolution: {integrity: sha512-thI8kNc02yNvnmJp8dr3fNWJ9tCONDhp6TV35X6HkKGGs9E6q7YWCHbe5vKiTa7TAiNcFEmXKj3X/pG2b3ci0g==}
@@ -10038,6 +10062,11 @@ snapshots:
     dependencies:
       glob: 7.2.3
 
+  rollup-plugin-stats@3.0.3(rollup@4.39.0)(vite@5.4.17(@types/node@22.20.8)(terser@5.39.0)):
+    optionalDependencies:
+      rollup: 4.39.0
+      vite: 5.4.17(@types/node@22.20.8)(terser@5.39.0)
+
   rollup-plugin-visualizer@5.14.0(rollup@4.39.0):
     dependencies:
       open: 8.4.2
@@ -10047,9 +10076,12 @@ snapshots:
     optionalDependencies:
       rollup: 4.39.0
 
-  rollup-plugin-webpack-stats@1.0.3(rollup@4.39.0):
+  rollup-plugin-webpack-stats@4.0.3(rollup@4.39.0)(vite@5.4.17(@types/node@22.20.8)(terser@5.39.0)):
     dependencies:
+      rollup-plugin-stats: 3.0.3(rollup@4.39.0)(vite@5.4.17(@types/node@22.20.8)(terser@5.39.0))
+    optionalDependencies:
       rollup: 4.39.0
+      vite: 5.4.17(@types/node@22.20.8)(terser@5.39.0)
 
   rollup@4.39.0:
     dependencies:
