@@ -1,6 +1,4 @@
-// お知らせを返す
-// 配信元はブラウザからの直接の取得を断る（403）ため、サーバー側で取得する
-export default defineEventHandler((event) => {
-  const config = useRuntimeConfig(event);
-  return $fetch<unknown>(config.public.ANNOUNCEMENT_API_URL);
+// 表示の確認用。すぐに取り消す
+export default defineEventHandler(() => {
+  throw createError({ statusCode: 503, message: 'test' });
 });
