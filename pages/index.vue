@@ -174,7 +174,7 @@ const fetchStatus = async () => {
 // lifecycle
 onMounted(async () => {
   // TEMP: 確認用。このあと戻す
-  const log: string[] = ['dbgv5'];
+  const log: string[] = ['dbgv6'];
   const t0 = { v: 0 };
   const add = (m: string) =>
     log.push(`${Math.round(performance.now() - t0.v)}:${m}`);
@@ -200,7 +200,7 @@ onMounted(async () => {
     for (const el of g?.parentElement?.children ?? []) {
       if (el !== g) el.setAttribute('aria-hidden', 'true');
     }
-  }, 0);
+  }, 1000);
   window.addEventListener('scroll', () => {
     if (window.scrollY !== last) {
       last = window.scrollY;

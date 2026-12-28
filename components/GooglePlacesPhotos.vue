@@ -84,35 +84,41 @@ const gallery = ref<HTMLElement>();
 
 let lightbox: PhotoSwipeLightbox | undefined;
 let openedScrollTop: number | undefined;
+let position: number | undefined;
 
 // 「戻る」で拡大だけを閉じるため、拡大中は同じ URL の履歴を1つ足し、
 // その history.state の photo に表示中の写真の番号を入れておく
 const isPhotoEntry = () => history.state?.photo !== undefined;
 
-const onPopState = (event: PopStateEvent) => {
-  const photo: number | undefined = event.state?.photo;
+// 履歴を行き来すると vue-router が #price などの位置へ動かすので、そのあとで戻す
+const restoreScroll = (top: number) => {
+  const stop = router.afterEach(() => {
+    stop();
+    requestAnimationFrame(() => window.scrollTo({ top, behavior: 'instant' }));
+  });
+};
 
-  // ページをまたぐ移動は vue-router に任せる
-  if (event.state?.position !== router.options.history.state.position) {
+const onPopState = (event: PopStateEvent) => {
+  // ページや位置指定をまたぐ移動は vue-router に任せる
+  if (event.state?.position !== position) {
     lightbox?.pswp?.close();
     return;
   }
 
-  // 拡大の履歴との行き来を vue-router に渡すと、#price などの位置へ動いてしまう
-  event.stopImmediatePropagation();
+  const photo: number | undefined = event.state?.photo;
   if (photo === undefined) {
     lightbox?.pswp?.close();
-    // ブラウザは覚えていた少し古い位置へ動かすことがあるので、開いたときの位置へ戻す
-    const top = openedScrollTop;
-    if (top !== undefined) {
-      requestAnimationFrame(() =>
-        window.scrollTo({ top, behavior: 'instant' })
-      );
-    }
+    restoreScroll(openedScrollTop ?? window.scrollY);
   } else if (photo >= photos.value.length || !lightbox?.loadAndOpen(photo)) {
     history.back();
+  } else {
+    restoreScroll(window.scrollY);
   }
 };
+
+const stopTrackingPosition = router.afterEach(() => {
+  position = history.state?.position;
+});
 
 onMounted(() => {
   // 写真を押したときの拡大表示。写真はあとから増えるが、押された時点の一覧が使われる
@@ -150,8 +156,8 @@ onMounted(() => {
   });
   lightbox.init();
 
-  // vue-router より先に受け取る
-  window.addEventListener('popstate', onPopState, { capture: true });
+  position = history.state?.position;
+  window.addEventListener('popstate', onPopState);
   // 拡大したまま再読み込みされたときは、足した履歴を戻す
   if (isPhotoEntry()) history.back();
 
@@ -191,7 +197,8 @@ onMounted(() => {
 });
 
 onUnmounted(() => {
-  window.removeEventListener('popstate', onPopState, { capture: true });
+  window.removeEventListener('popstate', onPopState);
+  stopTrackingPosition();
   lightbox?.destroy();
 });
 </script>
