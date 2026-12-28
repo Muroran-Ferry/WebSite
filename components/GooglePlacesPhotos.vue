@@ -76,12 +76,49 @@ type Photo = {
 };
 
 const config = useRuntimeConfig();
+const router = useRouter();
 
 // ref
 const photos = ref([] as Photo[]);
 const gallery = ref<HTMLElement>();
 
 let lightbox: PhotoSwipeLightbox | undefined;
+let openedScrollTop: number | undefined;
+let position: number | undefined;
+
+// 「戻る」で拡大だけを閉じるため、拡大中は同じ URL の履歴を1つ足し、
+// その history.state の photo に表示中の写真の番号を入れておく
+const isPhotoEntry = () => history.state?.photo !== undefined;
+
+// 履歴を行き来すると vue-router が #price などの位置へ動かすので、そのあとで戻す
+const restoreScroll = (top: number) => {
+  const stop = router.afterEach(() => {
+    stop();
+    requestAnimationFrame(() => window.scrollTo({ top, behavior: 'instant' }));
+  });
+};
+
+const onPopState = (event: PopStateEvent) => {
+  // ページや位置指定をまたぐ移動は vue-router に任せる
+  if (event.state?.position !== position) {
+    lightbox?.pswp?.close();
+    return;
+  }
+
+  const photo: number | undefined = event.state?.photo;
+  if (photo === undefined) {
+    lightbox?.pswp?.close();
+    restoreScroll(openedScrollTop ?? window.scrollY);
+  } else if (photo >= photos.value.length || !lightbox?.loadAndOpen(photo)) {
+    history.back();
+  } else {
+    restoreScroll(window.scrollY);
+  }
+};
+
+const stopTrackingPosition = router.afterEach(() => {
+  position = history.state?.position;
+});
 
 onMounted(() => {
   // 写真を押したときの拡大表示。写真はあとから増えるが、押された時点の一覧が使われる
@@ -96,7 +133,33 @@ onMounted(() => {
     arrowNextTitle: '次の写真',
     errorMsg: '写真を読み込めませんでした',
   });
+  lightbox.on('beforeOpen', () => {
+    openedScrollTop = window.scrollY;
+  });
+  lightbox.on('change', () => {
+    const pswp = lightbox?.pswp;
+    if (!pswp || pswp.isDestroying) return;
+    const state = { ...history.state, photo: pswp.currIndex };
+    if (isPhotoEntry()) {
+      history.replaceState(state, '');
+    } else {
+      history.pushState(state, '');
+    }
+  });
+  // 開く動きの途中では閉じられないため、その間に「戻る」が押されていたらここで閉じる
+  lightbox.on('openingAnimationEnd', () => {
+    if (!isPhotoEntry()) lightbox?.pswp?.close();
+  });
+  // ボタンや Esc で閉じたときは、足した履歴も戻す
+  lightbox.on('close', () => {
+    if (isPhotoEntry()) history.back();
+  });
   lightbox.init();
+
+  position = history.state?.position;
+  window.addEventListener('popstate', onPopState);
+  // 拡大したまま再読み込みされたときは、足した履歴を戻す
+  if (isPhotoEntry()) history.back();
 
   // Google Maps API (Places API)
   setOptions({
@@ -132,6 +195,8 @@ onMounted(() => {
 });
 
 onUnmounted(() => {
+  window.removeEventListener('popstate', onPopState);
+  stopTrackingPosition();
   lightbox?.destroy();
 });
 </script>
