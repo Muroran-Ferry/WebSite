@@ -173,6 +173,15 @@ const fetchStatus = async () => {
 
 // lifecycle
 onMounted(async () => {
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'f') history.forward();
+    if (e.key === 'r') location.reload();
+    if (e.key === 'b') history.go(-2);
+    document.title = `len=${history.length} photo=${history.state?.photo} pos=${history.state?.position}`;
+    setTimeout(() => {
+      document.title = `len=${history.length} photo=${history.state?.photo} pos=${history.state?.position}`;
+    }, 300);
+  });
   bot.value = false; // TEMP: 確認用。このあと戻す
 
   await fetchStatus();
