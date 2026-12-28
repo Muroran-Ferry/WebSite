@@ -16,7 +16,7 @@
       <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
         <section>
           <h5 class="text-base font-semibold leading-6 text-gray-900">
-            船の大きさ
+            船の概要
           </h5>
           <table class="mb-0 mt-4 w-full text-sm">
             <tbody>
