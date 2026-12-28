@@ -106,7 +106,6 @@
 
 <script lang="ts" setup>
 import type { WebSite, Organization, WithContext } from 'schema-dts';
-import { isbot } from 'isbot';
 import { seiranStatus } from '~/schemas/seiran_status';
 import type { SeiranStatus } from '~/schemas/seiran_status';
 
@@ -174,7 +173,7 @@ const fetchStatus = async () => {
 
 // lifecycle
 onMounted(async () => {
-  bot.value = isbot(window.navigator.userAgent);
+  bot.value = false; // TEMP: 確認用。このあと戻す
 
   await fetchStatus();
 
