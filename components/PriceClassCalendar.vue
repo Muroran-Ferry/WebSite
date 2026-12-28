@@ -54,33 +54,34 @@ interface Props {
 
 const props = withDefaults(defineProps<Props>(), {});
 
-const config = useRuntimeConfig();
-
 // refs
-/**
- * 休日
- */
-const holidays = ref([] as cdate.CDate[]);
-
 /**
  * 省略表示するかどうか
  */
 const isOmitted = ref(true);
 
 // fetch
-try {
-  const { data } = await useLazyFetch(config.public.HOLIDAY_API_URL);
-  holidays.value = holidaySchema
-    .array()
-    .parse(data.value)
-    .map((holiday) => {
-      return cdate(holiday.date);
-    });
-} catch (error) {
-  console.error(error);
-}
+const { data, status } = await useLazyFetch('/api/holidays');
 
 // computed
+/**
+ * 休日（サイト内の移動では、データが届く前に表示が始まる）
+ */
+const holidays = computed((): cdate.CDate[] => {
+  if (!data.value && ['idle', 'pending'].includes(status.value)) {
+    return [];
+  }
+
+  const result = holidaySchema.array().safeParse(data.value);
+  if (!result.success) {
+    console.error(result.error);
+    return [];
+  }
+  return result.data.map((holiday) => {
+    return cdate(holiday.date);
+  });
+});
+
 /**
  * 開始月
  */
