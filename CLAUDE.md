@@ -53,7 +53,7 @@ This is a Nuxt 3-based website for the Muroran Ferry Terminal (室蘭フェリ�
 - **Status & Announcements**: `SeiranStatus`, `AnnouncementList`, `AnnouncementItem`
 - **Pricing Components**: `TicketPrice`, `PriceClassCalendar`, `SeiranPriceSchedule`
 - **Information Sections**: `FacilityInformation`, `AccessInformation`, `BoardingGuide`, `TouristInformation`
-- **Interactive Elements**: `GooglePlacesPhotos`, `FancyBox`, `MainMenu`
+- **Interactive Elements**: `GooglePlacesPhotos` (PhotoSwipe lightbox), `MainMenu`
 
 #### API Integration
 
