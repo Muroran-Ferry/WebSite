@@ -16,7 +16,7 @@
 
       <div class="max-w-4xl gap-y-2 sm:flex sm:justify-between sm:gap-x-2">
         <ScheduleItem label="便名 (船舶)" :centered="false">
-          2 (ブルーグレイス)
+          2 (<a href="#ferry">ブルーグレイス</a>)
         </ScheduleItem>
         <ScheduleItem label="室蘭発" value="20:50" :centered="true" />
         <ScheduleItem label="青森着" value="翌3:50" :centered="true" />
@@ -34,7 +34,7 @@
       </p>
       <div class="max-w-4xl gap-y-2 sm:flex sm:justify-between sm:gap-x-2">
         <ScheduleItem label="便名 (船舶)" :centered="false">
-          1 (ブルーグレイス)
+          1 (<a href="#ferry">ブルーグレイス</a>)
         </ScheduleItem>
         <ScheduleItem label="青森発" value="10:40" :centered="true" />
         <ScheduleItem label="室蘭着" value="17:25" :centered="true" />
