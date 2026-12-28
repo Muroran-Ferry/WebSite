@@ -83,6 +83,7 @@ const photos = ref([] as Photo[]);
 const gallery = ref<HTMLElement>();
 
 let lightbox: PhotoSwipeLightbox | undefined;
+let openedScrollTop: number | undefined;
 
 // 「戻る」で拡大だけを閉じるため、拡大中は同じ URL の履歴を1つ足し、
 // その history.state の photo に表示中の写真の番号を入れておく
@@ -101,6 +102,13 @@ const onPopState = (event: PopStateEvent) => {
   event.stopImmediatePropagation();
   if (photo === undefined) {
     lightbox?.pswp?.close();
+    // ブラウザは覚えていた少し古い位置へ動かすことがあるので、開いたときの位置へ戻す
+    const top = openedScrollTop;
+    if (top !== undefined) {
+      requestAnimationFrame(() =>
+        window.scrollTo({ top, behavior: 'instant' })
+      );
+    }
   } else if (photo >= photos.value.length || !lightbox?.loadAndOpen(photo)) {
     history.back();
   }
@@ -119,6 +127,9 @@ onMounted(() => {
     arrowNextTitle: '次の写真',
     errorMsg: '写真を読み込めませんでした',
   });
+  lightbox.on('beforeOpen', () => {
+    openedScrollTop = window.scrollY;
+  });
   lightbox.on('change', () => {
     const pswp = lightbox?.pswp;
     if (!pswp || pswp.isDestroying) return;
@@ -126,9 +137,6 @@ onMounted(() => {
     if (isPhotoEntry()) {
       history.replaceState(state, '');
     } else {
-      // ブラウザが覚えている位置は少し古いことがあるので、閉じたときに復元させない
-      // （ページ移動のあとに Nuxt がする設定と同じ）
-      history.scrollRestoration = 'manual';
       history.pushState(state, '');
     }
   });
