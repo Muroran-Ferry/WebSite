@@ -71,7 +71,7 @@
       </section>
 
       <p class="text-sm">
-        検査などで、ほかの船が運航することがあります。設備の利用時間や船内図は
+        運航する船は予告なく変わることがあります。設備の利用時間や船内図は
         <a
           href="https://www.tsugarukaikyo.co.jp/guide/ferry/blue_grace/"
           target="_blank"
