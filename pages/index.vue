@@ -174,7 +174,7 @@ const fetchStatus = async () => {
 // lifecycle
 onMounted(async () => {
   // TEMP: 確認用。このあと戻す
-  const log: string[] = ['v4'];
+  const log: string[] = ['dbgv5'];
   const t0 = { v: 0 };
   const add = (m: string) =>
     log.push(`${Math.round(performance.now() - t0.v)}:${m}`);
@@ -186,9 +186,17 @@ onMounted(async () => {
   }) as typeof window.scrollTo;
   window.addEventListener('popstate', () => add('Pcap'), { capture: true });
   window.addEventListener('popstate', () => add('Pbub'));
+  const focus = HTMLElement.prototype.focus;
+  HTMLElement.prototype.focus = function (opt?: FocusOptions) {
+    add(
+      `F${this.tagName}.${this.className.slice(0, 12)} y=${Math.round(window.scrollY)}`
+    );
+    focus.call(this, opt);
+    add(`F> y=${Math.round(window.scrollY)}`);
+  };
   let last = 0;
   window.addEventListener('scroll', () => {
-    if (Math.abs(window.scrollY - last) > 50) {
+    if (window.scrollY !== last) {
       last = window.scrollY;
       add(`s${Math.round(last)}`);
     }
@@ -201,7 +209,15 @@ onMounted(async () => {
       );
     }
     if (e.key === 'l') {
-      setTimeout(() => (document.title = log.slice(-14).join(' | ')), 400);
+      const pre =
+        document.querySelector('#dbg') ?? document.createElement('pre');
+      pre.id = 'dbg';
+      pre.setAttribute(
+        'style',
+        'position:fixed;left:0;bottom:0;z-index:999999;background:#fff;font-size:12px'
+      );
+      pre.textContent = log.join('\n');
+      document.body.appendChild(pre);
     }
     if (e.key === 'f') history.forward();
     if (e.key === 'r') location.reload();
