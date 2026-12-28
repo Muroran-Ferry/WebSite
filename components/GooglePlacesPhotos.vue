@@ -63,7 +63,7 @@
 </template>
 
 <script lang="ts" setup>
-import { importLibrary, setOptions } from '@googlemaps/js-api-loader';
+import { Loader } from '@googlemaps/js-api-loader';
 import PhotoSwipeLightbox from 'photoswipe/lightbox';
 
 import 'photoswipe/style.css';
@@ -99,16 +99,18 @@ onMounted(() => {
   lightbox.init();
 
   // Google Maps API (Places API)
-  setOptions({
-    key: config.public.GOOGLE_MAPS_API_KEY,
-    v: 'beta',
+  const loader = new Loader({
+    apiKey: config.public.GOOGLE_MAPS_API_KEY,
+    version: 'beta',
+    libraries: ['places'],
   });
 
   // 写真の最大幅を画面幅と 1000px のうち小さい方にする
   const maxWidth = Math.min(window.innerWidth, 1000);
 
   // Google Maps API の Places API から写真を取得する
-  importLibrary('places')
+  loader
+    .importLibrary('places')
     .then(async ({ Place }) => {
       const { place } = await new Place({
         id: config.public.PLACE_ID,
