@@ -20,6 +20,18 @@
             class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3 sm:items-stretch"
             :price-schedules="priceSchedules"
           />
+          <p v-else-if="!isLoading">
+            運賃の期間を表示できませんでした。ご乗船日の期間は
+            <a
+              href="https://www.tsugarukaikyo.co.jp/service/fare/muroran-aomori/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              津軽海峡フェリー公式サイト
+              <ArrowTopRightOnSquareIcon class="inline-block size-4" />
+            </a>
+            をご確認ください。
+          </p>
 
           <!-- 臨時運休 -->
           <SeiranNewYear2025Calendar v-if="false" class="mt-8" />
@@ -208,16 +220,23 @@ import type { PriceSchedule } from '~/schemas/price_schedule_schema';
 const { data, status } = await useLazyFetch('/api/seiran-price-schedules');
 
 /**
- * 運賃の期間（サイト内の移動では、データが届く前に表示が始まる）
+ * 読み込み中かどうか（サイト内の移動では、データが届く前に表示が始まる）
+ */
+const isLoading = computed(() => {
+  return !data.value && ['idle', 'pending'].includes(status.value);
+});
+
+/**
+ * 運賃の期間
  */
 const priceSchedules = computed((): PriceSchedule[] => {
-  if (!data.value && ['idle', 'pending'].includes(status.value)) {
+  if (isLoading.value) {
     return [];
   }
 
   const result = priceScheduleSchema.array().safeParse(data.value);
   if (!result.success) {
-    console.error(result.error);
+    console.error('運賃の期間の取得に失敗しました:', result.error);
     return [];
   }
   return result.data;

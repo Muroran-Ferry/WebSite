@@ -1,5 +1,8 @@
 <template>
   <div v-if="isLoading">読み込み中...</div>
+  <div v-else-if="announcements === null" class="text-sm text-gray-700">
+    お知らせを取得できませんでした。時間をおいて、もう一度開いてください。
+  </div>
   <div v-else-if="announcements.length === 0">お知らせはありません</div>
   <div v-else class="space-y-1" role="list">
     <AnnouncementItem
@@ -27,17 +30,17 @@ const isLoading = computed(() => {
 });
 
 /**
- * お知らせ
+ * お知らせ（取得できなかったときは null）
  */
-const announcements = computed((): Announcement[] => {
+const announcements = computed((): Announcement[] | null => {
   if (isLoading.value) {
     return [];
   }
 
   const result = announcementSchema.array().safeParse(data.value);
   if (!result.success) {
-    console.error(result.error);
-    return [];
+    console.error('お知らせの取得に失敗しました:', result.error);
+    return null;
   }
   return result.data;
 });
