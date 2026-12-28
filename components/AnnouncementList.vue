@@ -1,5 +1,7 @@
 <template>
-  <div v-if="isLoading">読み込み中...</div>
+  <div v-if="isLoading || (announcements === null && status === 'pending')">
+    読み込み中...
+  </div>
   <div v-else-if="announcements === null" class="text-sm text-gray-700">
     お知らせを取得できませんでした。時間をおいて、もう一度開いてください。
   </div>

@@ -20,8 +20,8 @@
             class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3 sm:items-stretch"
             :price-schedules="priceSchedules"
           />
-          <p v-else-if="!isLoading">
-            運賃の期間を表示できませんでした。ご乗船日の期間は
+          <p v-else-if="!isLoading && status !== 'pending'">
+            A〜C期間の日程を表示できませんでした。ご乗船日がどの期間にあたるかは、
             <a
               href="https://www.tsugarukaikyo.co.jp/service/fare/muroran-aomori/"
               target="_blank"
@@ -227,7 +227,7 @@ const isLoading = computed(() => {
 });
 
 /**
- * 運賃の期間
+ * A〜C期間の日程
  */
 const priceSchedules = computed((): PriceSchedule[] => {
   if (isLoading.value) {
@@ -236,7 +236,7 @@ const priceSchedules = computed((): PriceSchedule[] => {
 
   const result = priceScheduleSchema.array().safeParse(data.value);
   if (!result.success) {
-    console.error('運賃の期間の取得に失敗しました:', result.error);
+    console.error('A〜C期間の日程の取得に失敗しました:', result.error);
     return [];
   }
   return result.data;
