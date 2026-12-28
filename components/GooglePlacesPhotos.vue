@@ -83,6 +83,7 @@ const photos = ref([] as Photo[]);
 const gallery = ref<HTMLElement>();
 
 let lightbox: PhotoSwipeLightbox | undefined;
+let scrollRestoration: ScrollRestoration = 'auto';
 
 // 「戻る」で拡大だけを閉じるため、拡大中は同じ URL の履歴を1つ足し、
 // その history.state の photo に表示中の写真の番号を入れておく
@@ -100,6 +101,7 @@ const onPopState = (event: PopStateEvent) => {
   // 拡大の履歴との行き来を vue-router に渡すと、#price などの位置へ動いてしまう
   event.stopImmediatePropagation();
   if (photo === undefined) {
+    history.scrollRestoration = scrollRestoration;
     lightbox?.pswp?.close();
   } else if (photo >= photos.value.length || !lightbox?.loadAndOpen(photo)) {
     history.back();
@@ -126,7 +128,11 @@ onMounted(() => {
     if (isPhotoEntry()) {
       history.replaceState(state, '');
     } else {
+      // ブラウザが覚えている位置は少し古いことがあるので、閉じたときに復元させない
+      scrollRestoration = history.scrollRestoration;
+      history.scrollRestoration = 'manual';
       history.pushState(state, '');
+      history.scrollRestoration = scrollRestoration;
     }
   });
   // 開く動きの途中では閉じられないため、その間に「戻る」が押されていたらここで閉じる
