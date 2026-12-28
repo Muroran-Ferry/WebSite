@@ -195,6 +195,12 @@ onMounted(async () => {
     add(`F> y=${Math.round(window.scrollY)}`);
   };
   let last = 0;
+  setTimeout(() => {
+    const g = document.querySelector('#photo-gallery');
+    for (const el of g?.parentElement?.children ?? []) {
+      if (el !== g) el.setAttribute('aria-hidden', 'true');
+    }
+  }, 0);
   window.addEventListener('scroll', () => {
     if (window.scrollY !== last) {
       last = window.scrollY;
