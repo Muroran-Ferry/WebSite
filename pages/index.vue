@@ -106,6 +106,7 @@
 
 <script lang="ts" setup>
 import type { WebSite, Organization, WithContext } from 'schema-dts';
+import { isbot } from 'isbot';
 import { seiranStatus } from '~/schemas/seiran_status';
 import type { SeiranStatus } from '~/schemas/seiran_status';
 
@@ -173,67 +174,7 @@ const fetchStatus = async () => {
 
 // lifecycle
 onMounted(async () => {
-  // TEMP: 確認用。このあと戻す
-  const log: string[] = ['dbgv6'];
-  const t0 = { v: 0 };
-  const add = (m: string) =>
-    log.push(`${Math.round(performance.now() - t0.v)}:${m}`);
-  const orig = window.scrollTo.bind(window);
-  window.scrollTo = ((...args: unknown[]) => {
-    const where = (new Error().stack ?? '').split('\n')[2]?.slice(-28);
-    add(`T${JSON.stringify(args[0])}@${where}`);
-    (orig as (...a: unknown[]) => void)(...args);
-  }) as typeof window.scrollTo;
-  window.addEventListener('popstate', () => add('Pcap'), { capture: true });
-  window.addEventListener('popstate', () => add('Pbub'));
-  const focus = HTMLElement.prototype.focus;
-  HTMLElement.prototype.focus = function (opt?: FocusOptions) {
-    add(
-      `F${this.tagName}.${this.className.slice(0, 12)} y=${Math.round(window.scrollY)}`
-    );
-    focus.call(this, opt);
-    add(`F> y=${Math.round(window.scrollY)}`);
-  };
-  let last = 0;
-  setTimeout(() => {
-    const g = document.querySelector('#photo-gallery');
-    for (const el of g?.parentElement?.children ?? []) {
-      if (el !== g) el.setAttribute('aria-hidden', 'true');
-    }
-  }, 1000);
-  window.addEventListener('scroll', () => {
-    if (window.scrollY !== last) {
-      last = window.scrollY;
-      add(`s${Math.round(last)}`);
-    }
-  });
-  window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      t0.v = performance.now();
-      add(
-        `Esc y=${Math.round(window.scrollY)} sr=${history.scrollRestoration}`
-      );
-    }
-    if (e.key === 'l') {
-      const pre =
-        document.querySelector('#dbg') ?? document.createElement('pre');
-      pre.id = 'dbg';
-      pre.setAttribute(
-        'style',
-        'position:fixed;left:0;bottom:0;z-index:999999;background:#fff;font-size:12px'
-      );
-      pre.textContent = log.join('\n');
-      document.body.appendChild(pre);
-    }
-    if (e.key === 'f') history.forward();
-    if (e.key === 'r') location.reload();
-    if (e.key === 'b') history.go(-2);
-    document.title = `len=${history.length} photo=${history.state?.photo} pos=${history.state?.position}`;
-    setTimeout(() => {
-      document.title = `len=${history.length} photo=${history.state?.photo} pos=${history.state?.position}`;
-    }, 300);
-  });
-  bot.value = false; // TEMP: 確認用。このあと戻す
+  bot.value = isbot(window.navigator.userAgent);
 
   await fetchStatus();
 
