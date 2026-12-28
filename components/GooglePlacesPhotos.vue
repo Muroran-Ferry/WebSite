@@ -76,12 +76,35 @@ type Photo = {
 };
 
 const config = useRuntimeConfig();
+const router = useRouter();
 
 // ref
 const photos = ref([] as Photo[]);
 const gallery = ref<HTMLElement>();
 
 let lightbox: PhotoSwipeLightbox | undefined;
+
+// 「戻る」で拡大だけを閉じるため、拡大中は同じ URL の履歴を1つ足し、
+// その history.state の photo に表示中の写真の番号を入れておく
+const isPhotoEntry = () => history.state?.photo !== undefined;
+
+const onPopState = (event: PopStateEvent) => {
+  const photo: number | undefined = event.state?.photo;
+
+  // ページをまたぐ移動は vue-router に任せる
+  if (event.state?.position !== router.options.history.state.position) {
+    lightbox?.pswp?.close();
+    return;
+  }
+
+  // 拡大の履歴との行き来を vue-router に渡すと、#price などの位置へ動いてしまう
+  event.stopImmediatePropagation();
+  if (photo === undefined) {
+    lightbox?.pswp?.close();
+  } else if (photo >= photos.value.length || !lightbox?.loadAndOpen(photo)) {
+    history.back();
+  }
+};
 
 onMounted(() => {
   // 写真を押したときの拡大表示。写真はあとから増えるが、押された時点の一覧が使われる
@@ -96,7 +119,30 @@ onMounted(() => {
     arrowNextTitle: '次の写真',
     errorMsg: '写真を読み込めませんでした',
   });
+  lightbox.on('change', () => {
+    const pswp = lightbox?.pswp;
+    if (!pswp || pswp.isDestroying) return;
+    const state = { ...history.state, photo: pswp.currIndex };
+    if (isPhotoEntry()) {
+      history.replaceState(state, '');
+    } else {
+      history.pushState(state, '');
+    }
+  });
+  // 開く動きの途中では閉じられないため、その間に「戻る」が押されていたらここで閉じる
+  lightbox.on('openingAnimationEnd', () => {
+    if (!isPhotoEntry()) lightbox?.pswp?.close();
+  });
+  // ボタンや Esc で閉じたときは、足した履歴も戻す
+  lightbox.on('close', () => {
+    if (isPhotoEntry()) history.back();
+  });
   lightbox.init();
+
+  // vue-router より先に受け取る
+  window.addEventListener('popstate', onPopState, { capture: true });
+  // 拡大したまま再読み込みされたときは、足した履歴を戻す
+  if (isPhotoEntry()) history.back();
 
   // Google Maps API (Places API)
   const loader = new Loader({
@@ -134,6 +180,7 @@ onMounted(() => {
 });
 
 onUnmounted(() => {
+  window.removeEventListener('popstate', onPopState, { capture: true });
   lightbox?.destroy();
 });
 </script>
