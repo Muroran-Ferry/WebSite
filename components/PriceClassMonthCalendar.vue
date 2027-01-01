@@ -53,6 +53,7 @@
 import { cdate } from 'cdate';
 
 import type { PriceSchedule } from '~/schemas/price_schedule_schema';
+import { getToday } from '~/utils/today';
 
 interface Props {
   priceSchedules: PriceSchedule[];
@@ -99,7 +100,7 @@ const weeks = computed(() => {
 });
 
 const today = computed(() => {
-  return cdate();
+  return cdate(getToday());
 });
 
 const findPriceClass = (date: cdate.CDate) => {
