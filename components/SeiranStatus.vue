@@ -10,14 +10,9 @@
           <span class="inline-block">{{ suspensions[0].name }}</span>
         </div>
         <div class="text-sm">
-          <span
-            v-for="({ from, end }, i) in suspensions"
-            :key="from"
-            class="inline-block"
-            >{{ from }}は{{ cdate(end).add(1, 'day').format('M月D日') }}から{{
-              i < suspensions.length - 1 ? '、' : ''
-            }}</span
-          >
+          <span v-for="text in resumptions" :key="text" class="inline-block">{{
+            text
+          }}</span>
           <span class="inline-block">運航予定です</span>
         </div>
       </div>
@@ -107,4 +102,20 @@ const suspensions = computed(() => {
  * 片方だけが運休かどうか
  */
 const isOneWay = computed(() => suspensions.value.length === 1);
+
+/**
+ * 運航が始まる日（両方の便が同じ日なら1つにまとめる）
+ */
+const resumptions = computed(() => {
+  const dates = suspensions.value.map(({ end }) => {
+    return cdate(end).add(1, 'day').format('M月D日');
+  });
+  if (dates.length === 2 && dates[0] === dates[1]) {
+    const ports = suspensions.value.map(({ from }) => from).join('・');
+    return [`${ports}とも`, `${dates[0]}から`];
+  }
+  return suspensions.value.map(({ from }, i) => {
+    return `${from}は${dates[i]}から${i < dates.length - 1 ? '、' : ''}`;
+  });
+});
 </script>
