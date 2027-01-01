@@ -62,6 +62,7 @@ import { cdate } from 'cdate';
 
 import { seiranSuspensions } from '~/constants/seiran_suspensions';
 import type { SeiranStatus } from '~/schemas/seiran_status';
+import { getToday } from '~/utils/today';
 
 interface Props {
   status: {
@@ -71,13 +72,6 @@ interface Props {
 }
 
 const props = withDefaults(defineProps<Props>(), {});
-
-/**
- * 日本時間の今日（YYYY-MM-DD）
- */
-const getToday = () => {
-  return new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Tokyo' });
-};
 
 const today = ref(getToday());
 
