@@ -1,0 +1,43 @@
+name: TEMP commitlint
+on:
+  push:
+    branches: [chore/commitlint-21]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        ref: [master, chore/commitlint-21, dependabot/npm_and_yarn/commitlint/config-conventional-21.3.0]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ matrix.ref }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: '.node-version'
+      - uses: pnpm/action-setup@v6
+        with:
+          run_install: false
+      - run: pnpm install --frozen-lockfile
+      - name: hook
+        shell: bash
+        run: |
+          set +e
+          git config user.name test; git config user.email test@example.com
+          git checkout -q -b tmp/hook
+          ls .git/hooks | grep -v sample; pnpm exec commitlint --version
+          try() { printf '%s' "$2" > /tmp/m; if git commit --allow-empty -q -F /tmp/m >/tmp/o 2>&1; then r=OK; else r=NG; fi; echo "RESULT expect=$1 got=$r :: $(head -1 /tmp/m)"; grep -i '✖\|⚠\|rror\|without' /tmp/o | head -4; }
+          try OK 'feat: 写真を足す'
+          try OK 'fix: Git フックを入れない環境でも動くようにする'
+          try OK 'chore(deps-dev): commitlint を 21 に更新する'
+          try OK 'feat!: 古い URL をやめる'
+          try OK "fix: 長い行を直す"$'\n\n'"https://example.com/$(printf 'a%.0s' {1..150}) を見て直した。"$'\n\n'"Co-Authored-By: Someone <someone@example.com>"
+          try OK "feat: 変える"$'\n\n'"本文です。#123 を直した $(printf 'あ%.0s' {1..120})"
+          try NG '写真を足す'
+          try NG 'update: 写真を足す'
+          try NG 'feat:'
+          try NG "feat: $(printf 'あ%.0s' {1..120})"
+          try NG 'Feat: 写真を足す'
+          echo "HISTORY"; pnpm exec commitlint --from "$(git rev-list --max-count=80 origin/master | tail -1)" --to origin/master > /tmp/h 2>&1; echo "exit=$?"; grep -c '⧗' /tmp/h; grep -B3 '✖' /tmp/h | head -40
