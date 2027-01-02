@@ -87,9 +87,14 @@ watch(
  * 今日が運休の便（室蘭発・青森発）
  */
 const suspensions = computed(() => {
-  return seiranSuspensions.filter(({ start, end }) => {
-    return start <= today.value && today.value <= end;
-  });
+  return seiranSuspensions
+    .flatMap(({ name, fromMuroran, fromAomori }) => [
+      { name, from: '室蘭発', ...fromMuroran },
+      { name, from: '青森発', ...fromAomori },
+    ])
+    .filter(({ start, end }) => {
+      return start <= today.value && today.value <= end;
+    });
 });
 
 /**
