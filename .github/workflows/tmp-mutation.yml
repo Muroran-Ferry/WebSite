@@ -1,0 +1,32 @@
+name: tmp mutation
+on:
+  push:
+    branches: ['tmp/mutation-run']
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with:
+          run_install: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: '.node-version'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - run: node -p "require('typescript').version" && node -p "require('oxc-parser/package.json').version"
+      - run: node -v && time pnpm test:mutation
+      - if: always()
+        run: pnpm test:mutation --reporter json --reporter agent > agent.txt; cat agent.txt
+      - if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: mutation
+          path: |
+            .mutator/report
+            agent.txt
+          include-hidden-files: true
