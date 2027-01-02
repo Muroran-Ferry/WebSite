@@ -5,8 +5,6 @@ import type { SeiranStatus } from '~/schemas/seiran_status';
  * 青蘭航路の運航状況を取得する（表示中は2分ごとに取り直す）
  */
 export const useSeiranStatus = () => {
-  const config = useRuntimeConfig();
-
   const status = ref({
     loading: false,
     data: null as SeiranStatus | null,
@@ -15,7 +13,7 @@ export const useSeiranStatus = () => {
   const fetchStatus = async () => {
     try {
       status.value.loading = true;
-      const data = await $fetch(config.public.SEIRAN_STATUS_API_URL);
+      const data = await $fetch('/api/seiran-status');
       status.value.data = seiranStatus.parse(data);
     } catch (error) {
       status.value.data = null;

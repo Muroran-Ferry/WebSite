@@ -39,7 +39,7 @@ This is a Nuxt 4-based website for the Muroran Ferry Terminal (室蘭フェリ�
 - **Styling**: Tailwind CSS with PostCSS
 - **Type Safety**: TypeScript with Zod for schema validation
 - **Analytics**: Google Analytics (vue-gtag-next) and Google AdSense integration
-- **External APIs**: Multiple APIs for ferry status, announcements, holidays, and pricing
+- **Site Data**: Ferry status, announcements, holidays, and pricing are read from Cloudflare KV
 
 ### Project Structure
 
@@ -47,7 +47,7 @@ This is a Nuxt 4-based website for the Muroran Ferry Terminal (室蘭フェリ�
 
 - `app.vue`: Main application wrapper with site header/footer and Freshdesk widget integration
 - `app.config.ts`: Application configuration (site title)
-- `nuxt.config.ts`: Nuxt configuration with module setup, runtime config for API endpoints, and build settings
+- `nuxt.config.ts`: Nuxt configuration with module setup, runtime config, the Cloudflare KV storage, and build settings
 
 #### Components Architecture
 
@@ -65,7 +65,10 @@ This is a Nuxt 4-based website for the Muroran Ferry Terminal (室蘭フェリ�
   - `announcement_schema.ts`: Service announcements
   - `holiday_schema.ts`: Holiday calendar data
   - `price_schedule_schema.ts`: Pricing schedule data
-- **Server routes** (`/server/api`): Fetch announcements, holidays and pricing on the server, because the upstream API refuses direct requests from browsers (403)
+- **Server routes** (`/server/api`): Return ferry status, announcements, holidays and pricing from Cloudflare KV (binding `SITE_DATA`)
+  - A separate Worker reads the spreadsheet and the ferry status every 5 minutes and writes them to KV. This site only reads
+  - Each route responds with 503 when its key is missing from KV
+  - In development, files in `.data/site-data` are used instead of KV (see `README.md`)
 
 #### Plugins
 
@@ -84,7 +87,6 @@ This is a Nuxt 4-based website for the Muroran Ferry Terminal (室蘭フェリ�
 
 Required environment variables (see `sample.env`):
 
-- API endpoints: `NUXT_PUBLIC_ANNOUNCEMENT_API_URL`, `NUXT_PUBLIC_SEIRAN_STATUS_API_URL`, etc.
 - Service keys: `NUXT_PUBLIC_GOOGLE_MAPS_API_KEY`, `NUXT_PUBLIC_GTAG_ID`, `NUXT_PUBLIC_ADSENSE_CLIENT_ID`
 - Configuration: `NUXT_PUBLIC_SITE_DESCRIPTION`
 
