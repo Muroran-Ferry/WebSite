@@ -12,11 +12,14 @@ updates:
     # 公開から 7 日たった版だけを対象にする（セキュリティの更新には適用されない）
     cooldown:
       default-days: 7
-    # 上から順に、最初に当てはまったグループに入る。メジャー更新はグループに入れず、1 件ずつの PR にする
+    # 上から順に、最初に当てはまったグループに入る。メジャー更新は commitlint のほかはグループに入れず、1 件ずつの PR にする
     groups:
-      lint:
+      # 本体と設定の版がずれるとコミットできなくなるので、メジャー更新も含めて 1 つの PR にする
+      commitlint:
         patterns:
           - '@commitlint/*'
+      lint:
+        patterns:
           - '@nuxt/eslint'
           - eslint
           - eslint-*
