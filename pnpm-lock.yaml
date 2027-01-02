@@ -95,9 +95,6 @@ importers:
       rollup-plugin-webpack-stats:
         specifier: 4.0.3
         version: 4.0.3(rollup@4.71.1)(vite@7.3.8(@types/node@22.20.8)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
-      scroll-hint:
-        specifier: 1.2.10
-        version: 1.2.10
       stylelint:
         specifier: 16.9.0
         version: 16.9.0(typescript@4.9.5)
@@ -4986,9 +4983,6 @@ packages:
 
   schema-dts@1.1.5:
     resolution: {integrity: sha512-RJr9EaCmsLzBX2NDiO5Z3ux2BVosNZN5jo0gWgsyKvxKIUL5R3swNvoorulAeL9kLB0iTSX7V6aokhla2m7xbg==}
-
-  scroll-hint@1.2.10:
-    resolution: {integrity: sha512-2Rq/5Ky5rlmC4KK4AIW9BvFYlQtxPkg7zmpDttR4yduIMgzlAD7tLvtTo5BMnZfps1wnbyk3AP148Yf9c7PPzA==}
 
   scslre@0.3.0:
     resolution: {integrity: sha512-3A6sD0WYP7+QrjbfNA2FN3FsOaGGFoekCVgTyypy53gPxhbkCIjtO6YWgdrfM+n/8sI8JeXZOIxsHjMTNxQ4nQ==}
@@ -11429,8 +11423,6 @@ snapshots:
   sax@1.6.1: {}
 
   schema-dts@1.1.5: {}
-
-  scroll-hint@1.2.10: {}
 
   scslre@0.3.0:
     dependencies:

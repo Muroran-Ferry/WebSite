@@ -33,10 +33,6 @@
             をご確認ください。
           </p>
 
-          <!-- 臨時運休 -->
-          <SeiranNewYear2025Calendar v-if="false" class="mt-8" />
-          <SeiranTemporarySuspension v-if="false" class="mt-8" />
-
           <PriceClassCalendar
             v-if="calendarPeriod.start <= calendarPeriod.end"
             class="mt-8"

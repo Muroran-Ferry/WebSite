@@ -9,8 +9,6 @@
 </template>
 
 <script setup lang="ts">
-import ScrollHint from 'scroll-hint';
-
 declare global {
   interface Window {
     fwSettings: {
@@ -33,13 +31,6 @@ useHead({
 // console.log('buildInfo', useAppConfig().nuxt?.buildId, appManifest.timestamp);
 
 onMounted(() => {
-  new ScrollHint('[data-scroll-hint]', {
-    suggestiveShadow: true,
-    i18n: {
-      scrollable: 'スクロールできます',
-    },
-  });
-
   if (config.public.FRESHDESK_CONTACT_FORM_WIDGET_ID) {
     const widgetId = config.public.FRESHDESK_CONTACT_FORM_WIDGET_ID;
     window.fwSettings = {
