@@ -70,6 +70,23 @@ describe.each(['Asia/Tokyo', 'UTC', 'America/Los_Angeles'])('%s', (tz) => {
     expect(getMonths(start, end).at(-1)).toBe('2027-05-01');
   });
 
+  it('日程が日付順に並んでいなくても、最後の日までを出す', () => {
+    const { end } = getCalendarPeriod('2027-01-02', [
+      priceSchedules[2],
+      priceSchedules[0],
+      priceSchedules[1],
+    ]);
+    expect(end).toBe('2027-05-31');
+  });
+
+  it('日程が1日に終わるなら、その月も出す', () => {
+    expect(getMonths('2027-04-01', '2027-06-01')).toEqual([
+      '2027-04-01',
+      '2027-05-01',
+      '2027-06-01',
+    ]);
+  });
+
   it('週は日曜から始まり、月の外は空になる', () => {
     const weeks = getWeeks('2027-01-01');
     expect(weeks).toHaveLength(6);
@@ -87,6 +104,10 @@ describe.each(['Asia/Tokyo', 'UTC', 'America/Los_Angeles'])('%s', (tz) => {
     expect(findPriceClass('2027-05-05', priceSchedules)).toBe('C');
     expect(findPriceClass('2027-05-06', priceSchedules)).toBe('A');
     expect(findPriceClass('2027-06-01', priceSchedules)).toBeUndefined();
+  });
+
+  it('最初の期間より前の日は、区分を出さない', () => {
+    expect(findPriceClass('2027-01-04', priceSchedules)).toBeUndefined();
   });
 });
 
