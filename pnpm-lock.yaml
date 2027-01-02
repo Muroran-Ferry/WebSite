@@ -59,9 +59,6 @@ importers:
       eslint-config-prettier:
         specifier: 9.1.0
         version: 9.1.0(eslint@9.9.1(jiti@2.7.0))
-      eslint-plugin-nuxt:
-        specifier: 4.0.0
-        version: 4.0.0(eslint@9.9.1(jiti@2.7.0))
       eslint-plugin-prettier:
         specifier: 5.5.7
         version: 5.5.7(@types/eslint@9.6.1)(eslint-config-prettier@9.1.0(eslint@9.9.1(jiti@2.7.0)))(eslint@9.9.1(jiti@2.7.0))(prettier@3.10.3)
@@ -2972,10 +2969,6 @@ packages:
     engines: {node: '>=18'}
     peerDependencies:
       eslint: ^7.0.0 || ^8.0.0 || ^9.0.0
-
-  eslint-plugin-nuxt@4.0.0:
-    resolution: {integrity: sha512-v3Vwdk8YKe52bAz8eSIDqQuTtfL/T1r9dSl1uhC5SyR5pgLxgKkQdxXVf/Bf6Ax7uyd9rHqiAuYVdqqDb7ILdA==}
-    deprecated: 'eslint-plugin-nuxt was built for Nuxt 2. Use @nuxt/eslint-plugin instead: https://eslint.nuxt.com/packages/plugin'
 
   eslint-plugin-prettier@5.5.7:
     resolution: {integrity: sha512-WjHyn3GrFd+ZR0rzsLiM4zJZ35PZMOE0SUIxzGmnWNG0126yNfJKJzObmmkYDwHJfGlkz3PSlzyG9ez/LJntwg==}
@@ -9053,15 +9046,6 @@ snapshots:
       spdx-expression-parse: 4.0.0
       synckit: 0.9.3
     transitivePeerDependencies:
-      - supports-color
-
-  eslint-plugin-nuxt@4.0.0(eslint@9.9.1(jiti@2.7.0)):
-    dependencies:
-      eslint-plugin-vue: 9.33.0(eslint@9.9.1(jiti@2.7.0))
-      semver: 7.7.1
-      vue-eslint-parser: 9.4.3(eslint@9.9.1(jiti@2.7.0))
-    transitivePeerDependencies:
-      - eslint
       - supports-color
 
   eslint-plugin-prettier@5.5.7(@types/eslint@9.6.1)(eslint-config-prettier@9.1.0(eslint@9.9.1(jiti@2.7.0)))(eslint@9.9.1(jiti@2.7.0))(prettier@3.10.3):
