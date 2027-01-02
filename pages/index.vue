@@ -70,39 +70,21 @@
     </div>
 
     <EventCampaigns class="not-prose" />
-    <RouteSchedules
-      class="prose mb-6 prose-a:text-blue-600 prose-a:underline prose-a:decoration-blue-600 hover:prose-a:text-blue-900 hover:prose-a:decoration-blue-900"
-    />
-    <FerryInformation
-      class="prose mb-6 prose-a:text-blue-600 prose-a:underline prose-a:decoration-blue-600 hover:prose-a:text-blue-900 hover:prose-a:decoration-blue-900"
-    />
-    <FacilityInformation
-      class="prose mb-6 prose-a:text-blue-600 prose-a:underline prose-a:decoration-blue-600 hover:prose-a:text-blue-900 hover:prose-a:decoration-blue-900"
-    />
-    <LazyAccessInformation
-      class="prose mb-6 prose-a:text-blue-600 prose-a:underline prose-a:decoration-blue-600 hover:prose-a:text-blue-900 hover:prose-a:decoration-blue-900"
-    />
-    <LazyBoardingReservation
-      class="prose mb-6 prose-a:text-blue-600 prose-a:underline prose-a:decoration-blue-600 hover:prose-a:text-blue-900 hover:prose-a:decoration-blue-900"
-    />
-    <LazyBoardingGuide
-      class="prose mb-6 prose-a:text-blue-600 prose-a:underline prose-a:decoration-blue-600 hover:prose-a:text-blue-900 hover:prose-a:decoration-blue-900"
-    />
-    <LazyTicketPrice
-      class="prose mb-6 prose-a:text-blue-600 prose-a:underline prose-a:decoration-blue-600 hover:prose-a:text-blue-900 hover:prose-a:decoration-blue-900"
-    />
-    <LazyTouristInformation
-      class="prose mb-6 prose-a:text-blue-600 prose-a:underline prose-a:decoration-blue-600 hover:prose-a:text-blue-900 hover:prose-a:decoration-blue-900"
-    />
+    <RouteSchedules class="mb-6" :class="proseClass" />
+    <FerryInformation class="mb-6" :class="proseClass" />
+    <FacilityInformation class="mb-6" :class="proseClass" />
+    <LazyAccessInformation class="mb-6" :class="proseClass" />
+    <LazyBoardingReservation class="mb-6" :class="proseClass" />
+    <LazyBoardingGuide class="mb-6" :class="proseClass" />
+    <LazyTicketPrice class="mb-6" :class="proseClass" />
+    <LazyTouristInformation class="mb-6" :class="proseClass" />
 
     <ClientOnly>
       <LazyGooglePlacesPhotos v-if="!bot" />
     </ClientOnly>
 
     <div class="bg-sky-500 pb-8">
-      <LazyContactInformation
-        class="prose prose-a:text-blue-600 prose-a:underline prose-a:decoration-blue-600 hover:prose-a:text-blue-900 hover:prose-a:decoration-blue-900"
-      />
+      <LazyContactInformation :class="proseClass" />
     </div>
   </div>
 </template>
@@ -114,6 +96,10 @@ import { seiranStatus } from '~/schemas/seiran_status';
 import type { SeiranStatus } from '~/schemas/seiran_status';
 
 const config = useRuntimeConfig();
+
+// 各セクションの本文とリンクの見た目
+const proseClass =
+  'prose prose-a:text-blue-600 prose-a:underline prose-a:decoration-blue-600 hover:prose-a:text-blue-900 hover:prose-a:decoration-blue-900';
 
 useJsonld((): [WithContext<WebSite>, WithContext<Organization>] => {
   return [
