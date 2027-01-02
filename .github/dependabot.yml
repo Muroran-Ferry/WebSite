@@ -39,10 +39,10 @@ updates:
         patterns: ['*']
         update-types: [minor, patch]
     ignore:
-      # Nuxt 4 への移行は、Dependabot に任せず別に行う
+      # Nuxt のメジャー更新は、Dependabot に任せず別に行う
       - dependency-name: nuxt
         update-types: ['version-update:semver-major']
-      # Nuxt 3 は vue-router 4 を使う
+      # Nuxt が使う vue-router のメジャーバージョンに合わせる
       - dependency-name: vue-router
         update-types: ['version-update:semver-major']
       # Node.js のメジャーバージョン（.node-version）に合わせる
