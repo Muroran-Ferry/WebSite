@@ -216,6 +216,7 @@ import { cdate } from 'cdate';
 import { seiranFares } from '~/constants/seiran_fares';
 import { priceScheduleSchema } from '~/schemas/price_schedule_schema';
 import type { PriceSchedule } from '~/schemas/price_schedule_schema';
+import { getToday } from '~/utils/today';
 
 const { data, status } = await useLazyFetch('/api/seiran-price-schedules');
 
@@ -258,12 +259,12 @@ const maxPriceScheduleEndDate = computed(() => {
 });
 
 const calendarStartDate = computed(() => {
-  const date = cdate().prev('month').startOf('month');
+  const date = cdate(getToday()).prev('month').startOf('month');
   return date;
 });
 
 const calendarEndDate = computed(() => {
-  const date = cdate().add(5, 'month').endOf('month');
+  const date = cdate(getToday()).add(5, 'month').endOf('month');
   return date > maxPriceScheduleEndDate.value
     ? maxPriceScheduleEndDate.value
     : date;
