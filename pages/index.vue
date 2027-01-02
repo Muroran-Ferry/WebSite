@@ -92,8 +92,6 @@
 <script lang="ts" setup>
 import type { WebSite, Organization, WithContext } from 'schema-dts';
 import { isbot } from 'isbot';
-import { seiranStatus } from '~/schemas/seiran_status';
-import type { SeiranStatus } from '~/schemas/seiran_status';
 
 const config = useRuntimeConfig();
 
@@ -137,49 +135,11 @@ useSeoMeta({
   twitterDescription: config.public.SITE_DESCRIPTION,
 });
 
-// refs
-const status = ref({
-  loading: false,
-  data: null as SeiranStatus | null,
-});
-
-const timer = ref<number | null>(null);
+const status = useSeiranStatus();
 
 const bot = ref(true);
 
-// methods
-const fetchStatus = async () => {
-  try {
-    status.value.loading = true;
-    const data = await $fetch(config.public.SEIRAN_STATUS_API_URL);
-    status.value.data = seiranStatus.parse(data);
-  } catch (error) {
-    status.value.data = null;
-    console.error(error);
-  } finally {
-    status.value.loading = false;
-  }
-};
-
-// lifecycle
-onMounted(async () => {
+onMounted(() => {
   bot.value = isbot(window.navigator.userAgent);
-
-  await fetchStatus();
-
-  if (!timer.value) {
-    timer.value = window.setInterval(
-      async () => {
-        await fetchStatus();
-      },
-      1000 * 60 * 2
-    );
-  }
-});
-
-onUnmounted(() => {
-  if (timer.value) {
-    window.clearInterval(timer.value);
-  }
 });
 </script>
