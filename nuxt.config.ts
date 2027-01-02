@@ -21,6 +21,15 @@ export default defineNuxtConfig({
     },
   },
 
+  typescript: {
+    tsConfig: {
+      compilerOptions: {
+        // import しなくても使える型（google.maps.places など）
+        types: ['google.maps'],
+      },
+    },
+  },
+
   modules: [
     // Nuxt ESLint
     // https://eslint.nuxt.com/packages/module
@@ -78,6 +87,7 @@ export default defineNuxtConfig({
     plugins: [
       // Output webpack-stats.json file
       // https://relative-ci.com/documentation/guides/bundle-stats/vite
+      // @ts-expect-error プラグインの型が、rollup 4.71 の型と合っていない（動作には影響しない）
       webpackStatsPlugin(),
     ],
   },

@@ -14,6 +14,7 @@
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
+    "typecheck": "nuxt typecheck",
     "test": "vitest run",
     "test:mutation": "mutator",
     "prepare": "git config --local --unset core.hooksPath '^\\.husky/_$'; lefthook install || echo 'lefthook のフックは入っていません（理由は上の表示）'",
@@ -53,9 +54,13 @@
     "stylelint": "16.9.0",
     "stylelint-config-standard": "36.0.1",
     "tailwindcss": "3.4.10",
+    "typescript": "5.8.3",
     "vitest": "5.1.2",
     "volar-service-vetur": "0.0.64",
+    "vue": "3.5.48",
     "vue-gtag-next": "1.14.0",
+    "vue-router": "4.6.5",
+    "vue-tsc": "3.4.4",
     "zod": "3.23.8"
   }
 }

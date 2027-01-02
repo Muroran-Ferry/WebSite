@@ -27,6 +27,7 @@ This is a Nuxt 3-based website for the Muroran Ferry Terminal (室蘭フェリ�
 - **Lint styles**: `pnpm lint:style`
 - **Check formatting**: `pnpm lint:prettier`
 - **Fix all linting issues**: `pnpm lintfix`
+- **Check types**: `pnpm typecheck` (vue-tsc)
 - **Run tests**: `pnpm test` (Vitest, `test/`)
 - **Run mutation tests**: `pnpm test:mutation` (mutator, `utils/` and `schemas/`; add `--since master` to check only your changes)
 
