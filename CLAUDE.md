@@ -28,7 +28,7 @@ This is a Nuxt 3-based website for the Muroran Ferry Terminal (室蘭フェリ�
 - **Check formatting**: `pnpm lint:prettier`
 - **Fix all linting issues**: `pnpm lintfix`
 - **Run tests**: `pnpm test` (Vitest, `test/`)
-- **Run mutation tests**: `pnpm test:mutation` (mutator, `utils/` and `schemas/`; add `--since master` to check only your changes). It runs on Node 24, which pnpm downloads on first use, while everything else stays on Node 22
+- **Run mutation tests**: `pnpm test:mutation` (mutator, `utils/` and `schemas/`; add `--since master` to check only your changes)
 
 ## Architecture Overview
 
