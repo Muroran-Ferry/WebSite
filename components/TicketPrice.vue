@@ -45,11 +45,6 @@
             :price-schedules="priceSchedules"
             :start-date="calendarStartDate"
             :end-date="calendarEndDate"
-            :color="{
-              A: 'bg-orange-100',
-              B: 'bg-sky-200',
-              C: 'bg-lime-100',
-            }"
           />
 
           <section
@@ -67,20 +62,10 @@
           </section>
 
           <div class="mt-4 space-y-4">
-            <header
-              class="flex flex-wrap items-center justify-between border-b-2 border-sky-500 px-4 py-2 text-gray-900"
-            >
-              <h5 class="text-base font-semibold leading-6">各種割引</h5>
-            </header>
+            <FareHeading title="各種割引" />
 
             <div>
-              <header
-                class="flex flex-wrap items-center justify-between bg-gray-100 px-4 py-2"
-              >
-                <h6 class="text-sm font-semibold leading-5">
-                  車輌・旅客運賃の往復割引
-                </h6>
-              </header>
+              <FareSubheading title="車輌・旅客運賃の往復割引" />
               <div>
                 <p>
                   同一航路で事前に往復で購入いただいた場合、往路乗船日より14日以内の復路運賃が1割引となります。
@@ -100,11 +85,7 @@
             </div>
 
             <div>
-              <header
-                class="flex flex-wrap items-center justify-between bg-gray-100 px-4 py-2"
-              >
-                <h6 class="text-sm font-semibold leading-5">スーパー海割</h6>
-              </header>
+              <FareSubheading title="スーパー海割" />
               <div>
                 <p>
                   マイカーで少人数の旅行向けの割引です。2027年3月31日乗船分までは普通車（6m未満）16,000円、軽自動車14,000円、2027年4月1日乗船分からは普通車22,000円、軽自動車18,000円です（いずれも片道・運転者1名を含む）。
@@ -136,13 +117,7 @@
             </div>
 
             <div>
-              <header
-                class="flex flex-wrap items-center justify-between bg-gray-100 px-4 py-2"
-              >
-                <h6 class="text-sm font-semibold leading-5">
-                  インターネット予約割引
-                </h6>
-              </header>
+              <FareSubheading title="インターネット予約割引" />
               <div>
                 <p>
                   インターネット予約なら1割引となります。
@@ -152,11 +127,7 @@
             </div>
 
             <div>
-              <header
-                class="flex flex-wrap items-center justify-between bg-gray-100 px-4 py-2"
-              >
-                <h6 class="text-sm font-semibold leading-5">旅客運賃割引</h6>
-              </header>
+              <FareSubheading title="旅客運賃割引" />
 
               <div>
                 <p>
@@ -180,11 +151,7 @@
           </div>
 
           <div class="mt-4">
-            <header
-              class="flex flex-wrap items-center justify-between border-b-2 border-sky-500 px-4 py-2 text-gray-900"
-            >
-              <h5 class="text-base font-semibold leading-6">免責</h5>
-            </header>
+            <FareHeading title="免責" />
 
             <ul>
               <li class="text-sm">

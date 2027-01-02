@@ -18,7 +18,6 @@
         :month="month"
         :start-date="startDate"
         :end-date="endDate"
-        :color="color"
         :holidays="holidays"
       />
     </div>
@@ -47,9 +46,6 @@ interface Props {
   priceSchedules: PriceSchedule[];
   startDate: cdate.CDate;
   endDate: cdate.CDate;
-  color: {
-    [key: string]: string;
-  };
 }
 
 const props = withDefaults(defineProps<Props>(), {});

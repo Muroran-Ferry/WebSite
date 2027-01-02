@@ -1,27 +1,8 @@
 <template>
   <div class="not-prose">
     <div
-      v-for="({ label, schedules, headerBg, bg }, i) in [
-        {
-          label: 'A期間',
-          schedules: classA,
-          headerBg: 'bg-orange-300',
-          bg: 'bg-orange-100',
-        },
-        {
-          label: 'B期間',
-          schedules: classB,
-          headerBg: 'bg-sky-300',
-          bg: 'bg-sky-200',
-        },
-        {
-          label: 'C期間',
-          schedules: classC,
-          headerBg: 'bg-lime-300',
-          bg: 'bg-lime-100',
-        },
-      ]"
-      :key="i"
+      v-for="{ id, label, headerBg, bg } in priceClasses"
+      :key="id"
       class="rounded-md"
       :class="bg"
     >
@@ -37,8 +18,10 @@
           role="list"
         >
           <PriceClassScheduleItem
-            v-for="(priceSchedule, j) in schedules"
-            :key="`${i}-${j}`"
+            v-for="(priceSchedule, i) in priceSchedules.filter(
+              ({ priceClass }) => priceClass === id
+            )"
+            :key="i"
             :price-schedule="priceSchedule"
             role="listitem"
           />
@@ -49,29 +32,12 @@
 </template>
 
 <script lang="ts" setup>
+import { priceClasses } from '~/constants/price_classes';
 import type { PriceSchedule } from '~/schemas/price_schedule_schema';
 
 interface Props {
   priceSchedules: PriceSchedule[];
 }
 
-const props = withDefaults(defineProps<Props>(), {});
-
-const classA = computed(() => {
-  return props.priceSchedules.filter((priceSchedule) => {
-    return priceSchedule.priceClass === 'A';
-  });
-});
-
-const classB = computed(() => {
-  return props.priceSchedules.filter((priceSchedule) => {
-    return priceSchedule.priceClass === 'B';
-  });
-});
-
-const classC = computed(() => {
-  return props.priceSchedules.filter((priceSchedule) => {
-    return priceSchedule.priceClass === 'C';
-  });
-});
+defineProps<Props>();
 </script>

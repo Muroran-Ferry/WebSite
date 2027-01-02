@@ -52,6 +52,7 @@
 <script lang="ts" setup>
 import { cdate } from 'cdate';
 
+import { priceClasses } from '~/constants/price_classes';
 import type { PriceSchedule } from '~/schemas/price_schedule_schema';
 import { getToday } from '~/utils/today';
 
@@ -60,9 +61,6 @@ interface Props {
   startDate: cdate.CDate;
   endDate: cdate.CDate;
   month: cdate.CDate;
-  color: {
-    [key: string]: string;
-  };
   holidays: cdate.CDate[];
 }
 
@@ -125,9 +123,6 @@ const findPriceClass = (date: cdate.CDate) => {
 
 const getColor = (date: cdate.CDate) => {
   const priceClass = findPriceClass(date);
-  if (!priceClass) {
-    return undefined;
-  }
-  return props.color[priceClass];
+  return priceClasses.find(({ id }) => id === priceClass)?.bg;
 };
 </script>
