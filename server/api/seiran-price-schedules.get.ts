@@ -1,2 +1,2 @@
-// 青蘭航路の運賃の期間を返す
+// 青蘭航路の運賃の日程を返す
 export default defineEventHandler(() => getSiteData('seiran-price-schedules'));

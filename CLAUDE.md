@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is a Nuxt 3-based website for the Muroran Ferry Terminal (室蘭フェリーターミナル), providing ferry schedule information, facility details, and tourist information for ferry services between Muroran and other ports in Japan.
+This is a Nuxt 4-based website for the Muroran Ferry Terminal (室蘭フェリーターミナル), providing ferry schedule information, facility details, and tourist information for ferry services between Muroran and other ports in Japan.
 
 ## Development Commands
 
@@ -27,12 +27,15 @@ This is a Nuxt 3-based website for the Muroran Ferry Terminal (室蘭フェリ�
 - **Lint styles**: `pnpm lint:style`
 - **Check formatting**: `pnpm lint:prettier`
 - **Fix all linting issues**: `pnpm lintfix`
+- **Check types**: `pnpm typecheck` (vue-tsc)
+- **Run tests**: `pnpm test` (Vitest, `test/`)
+- **Run mutation tests**: `pnpm test:mutation` (mutator, `utils/` and `schemas/`; add `--since master` to check only your changes)
 
 ## Architecture Overview
 
 ### Tech Stack
 
-- **Framework**: Nuxt 3 with Vue 3 composition API
+- **Framework**: Nuxt 4 with Vue 3 composition API (app code stays in the repository root, without an `app/` directory)
 - **Styling**: Tailwind CSS with PostCSS
 - **Type Safety**: TypeScript with Zod for schema validation
 - **Analytics**: Google Analytics (vue-gtag-next) and Google AdSense integration
@@ -42,7 +45,7 @@ This is a Nuxt 3-based website for the Muroran Ferry Terminal (室蘭フェリ�
 
 #### Core Application Files
 
-- `app.vue`: Main application wrapper with site header/footer, Freshdesk widget integration, and scroll-hint initialization
+- `app.vue`: Main application wrapper with site header/footer and Freshdesk widget integration
 - `app.config.ts`: Application configuration (site title)
 - `nuxt.config.ts`: Nuxt configuration with module setup, runtime config, the Cloudflare KV storage, and build settings
 

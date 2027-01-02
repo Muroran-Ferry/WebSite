@@ -33,18 +33,12 @@
             をご確認ください。
           </p>
 
-          <!-- 臨時運休 -->
-          <SeiranNewYear2025Calendar v-if="false" class="mt-8" />
-          <SeiranTemporarySuspension v-if="false" class="mt-8" />
-
           <PriceClassCalendar
-            v-if="
-              priceSchedules.length > 0 && calendarStartDate <= calendarEndDate
-            "
+            v-if="calendarPeriod.start <= calendarPeriod.end"
             class="mt-8"
             :price-schedules="priceSchedules"
-            :start-date="calendarStartDate"
-            :end-date="calendarEndDate"
+            :start-date="calendarPeriod.start"
+            :end-date="calendarPeriod.end"
           />
 
           <section
@@ -178,10 +172,10 @@
 
 <script lang="ts" setup>
 import { ArrowTopRightOnSquareIcon } from '@heroicons/vue/24/outline';
-import { cdate } from 'cdate';
 
 import { seiranFares } from '~/constants/seiran_fares';
 import { priceScheduleSchema } from '~/schemas/price_schedule_schema';
+import { getCalendarPeriod } from '~/utils/price_calendar';
 import { getToday } from '~/utils/today';
 
 // A〜C期間の日程
@@ -191,30 +185,8 @@ const { items: priceSchedules, isLoading } = await useSiteData(
   'A〜C期間の日程'
 );
 
-const maxPriceScheduleEndDate = computed(() => {
-  if (priceSchedules.value.length === 0) {
-    return cdate(0);
-  }
-
-  return cdate(
-    Math.max.apply(
-      null,
-      priceSchedules.value.map((priceSchedule) => {
-        return priceSchedule.endDate.getTime();
-      })
-    )
-  ).endOf('day');
-});
-
-const calendarStartDate = computed(() => {
-  const date = cdate(getToday()).prev('month').startOf('month');
-  return date;
-});
-
-const calendarEndDate = computed(() => {
-  const date = cdate(getToday()).add(5, 'month').endOf('month');
-  return date > maxPriceScheduleEndDate.value
-    ? maxPriceScheduleEndDate.value
-    : date;
+// カレンダーに出す期間（日程がなければ end が空になり、カレンダーは出ない）
+const calendarPeriod = computed(() => {
+  return getCalendarPeriod(getToday(), priceSchedules.value);
 });
 </script>

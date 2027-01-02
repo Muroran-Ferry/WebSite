@@ -1,6 +1,6 @@
 # 室蘭フェリーターミナル 有志サイト
 
-Look at the [Nuxt 3 documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+Look at the [Nuxt 4 documentation](https://nuxt.com/docs/4.x/getting-started/introduction) to learn more.
 
 ## Setup
 
@@ -18,7 +18,7 @@ Start the development server on http://localhost:3000
 npm run dev
 ```
 
-お知らせ・祝日・運賃の期間・運航状況は、本番では Cloudflare の KV から読みます。手元では `.data/site-data` のファイルを読むので、必要なら本番のデータを保存しておきます。
+お知らせ・祝日・運賃の日程・運航状況は、本番では Cloudflare の KV から読みます。手元では `.data/site-data` のファイルを読むので、必要なら本番のデータを保存しておきます。
 
 ```bash
 mkdir -p .data/site-data

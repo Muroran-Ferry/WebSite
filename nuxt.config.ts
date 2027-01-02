@@ -16,13 +16,22 @@ export default defineNuxtConfig({
     },
   },
 
+  typescript: {
+    tsConfig: {
+      compilerOptions: {
+        // import しなくても使える型（google.maps.places など）
+        types: ['google.maps'],
+        // 配列の要素を取り出すたびに undefined の確認を求める Nuxt 4 の既定は、使わない
+        noUncheckedIndexedAccess: false,
+      },
+    },
+  },
+
   modules: [
     // Nuxt ESLint
     // https://eslint.nuxt.com/packages/module
     '@nuxt/eslint',
 
-    '@nuxt/devtools',
-    '@nuxtjs/web-vitals',
     'nuxt-jsonld',
 
     // Nuxt Image
@@ -65,19 +74,13 @@ export default defineNuxtConfig({
 
   nitro: {
     storage: {
-      // お知らせ・祝日・運賃の期間・運航状況（server/utils/siteData.ts で読む）
+      // お知らせ・祝日・運賃の日程・運航状況（server/utils/siteData.ts で読む）
       siteData: { driver: 'cloudflareKVBinding', binding: 'SITE_DATA' },
     },
     devStorage: {
       // 手元の開発では KV の代わりにファイルを読む（README.md を参照）
       siteData: { driver: 'fs', base: './.data/site-data' },
     },
-  },
-
-  webVitals: {
-    // provider: '', // auto detectd
-    debug: false,
-    disabled: false,
   },
 
   vite: {

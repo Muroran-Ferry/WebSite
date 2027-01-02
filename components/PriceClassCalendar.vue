@@ -5,13 +5,9 @@
       'max-h-80': isOmitted,
     }"
   >
-    <div
-      v-for="month in months"
-      :key="month.format('YYYY-MM')"
-      class="bg-gray-100 p-4"
-    >
+    <div v-for="month in months" :key="month" class="bg-gray-100 p-4">
       <h5 class="text-center text-base font-semibold leading-6">
-        {{ month.format('YYYY年MM月') }}
+        {{ cdate(month).format('YYYY年MM月') }}
       </h5>
       <PriceClassMonthCalendar
         :price-schedules="priceSchedules"
@@ -41,11 +37,12 @@ import { cdate } from 'cdate';
 import { holidaySchema } from '~/schemas/holiday_schema';
 
 import type { PriceSchedule } from '~/schemas/price_schedule_schema';
+import { getMonths } from '~/utils/price_calendar';
 
 interface Props {
   priceSchedules: PriceSchedule[];
-  startDate: cdate.CDate;
-  endDate: cdate.CDate;
+  startDate: string;
+  endDate: string;
 }
 
 const props = withDefaults(defineProps<Props>(), {});
@@ -63,34 +60,10 @@ const { items } = await useSiteData('/api/holidays', holidaySchema, '祝日');
 /**
  * 休日
  */
-const holidays = computed((): cdate.CDate[] => {
-  return items.value.map((holiday) => cdate(holiday.date));
-});
-
-/**
- * 開始月
- */
-const startMonth = computed(() => {
-  return props.startDate.startOf('month');
-});
-
-/**
- * 終了月
- */
-const endMonth = computed(() => {
-  return props.endDate.endOf('month');
-});
+const holidays = computed(() => items.value.map((holiday) => holiday.date));
 
 /**
  * 月の配列
  */
-const months = computed(() => {
-  const months = [] as cdate.CDate[];
-  let date = startMonth.value;
-  while (date <= endMonth.value) {
-    months.push(date);
-    date = date.next('month');
-  }
-  return months;
-});
+const months = computed(() => getMonths(props.startDate, props.endDate));
 </script>

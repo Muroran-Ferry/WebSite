@@ -1,7 +1,5 @@
 <template>
-  <li
-    v-if="priceSchedule.startDate.getTime() === priceSchedule.endDate.getTime()"
-  >
+  <li v-if="priceSchedule.startDate === priceSchedule.endDate">
     {{ startDateText }}
   </li>
   <li v-else>{{ startDateText }}〜{{ endDateText }}</li>
@@ -21,8 +19,8 @@ const props = withDefaults(defineProps<Props>(), {});
 // 年を跨ぐかどうか
 const isCrossYear = computed(() => {
   return (
-    props.priceSchedule.startDate.getFullYear() !==
-    props.priceSchedule.endDate.getFullYear()
+    props.priceSchedule.startDate.slice(0, 4) !==
+    props.priceSchedule.endDate.slice(0, 4)
   );
 });
 

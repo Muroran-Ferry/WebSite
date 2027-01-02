@@ -1,5 +1,3 @@
-@import 'scroll-hint/css/scroll-hint.css';
-
 @config '../../tailwind.config.ts';
 
 @tailwind base;
