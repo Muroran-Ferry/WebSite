@@ -44,7 +44,7 @@ This is a Nuxt 3-based website for the Muroran Ferry Terminal (室蘭フェリ�
 
 #### Core Application Files
 
-- `app.vue`: Main application wrapper with site header/footer, Freshdesk widget integration, and scroll-hint initialization
+- `app.vue`: Main application wrapper with site header/footer and Freshdesk widget integration
 - `app.config.ts`: Application configuration (site title)
 - `nuxt.config.ts`: Nuxt configuration with module setup, runtime config for API endpoints, and build settings
 
