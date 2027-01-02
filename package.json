@@ -2,7 +2,7 @@
   "private": true,
   "packageManager": "pnpm@10.8.0+sha512.0e82714d1b5b43c74610193cb20734897c1d00de89d0e18420aebc5977fa13d780a9cb05734624e81ebd81cc876cd464794850641c48b9544326b5622ca29971",
   "engines": {
-    "node": "~22.13"
+    "node": "~24.24"
   },
   "scripts": {
     "lint:js": "eslint .",
@@ -15,7 +15,7 @@
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "test": "vitest run",
-    "test:mutation": "pnpm --use-node-version=24.24.0 exec mutator",
+    "test:mutation": "mutator",
     "prepare": "git config --local --unset core.hooksPath '^\\.husky/_$'; lefthook install || echo 'lefthook のフックは入っていません（理由は上の表示）'",
     "postinstall": "nuxt prepare"
   },
@@ -31,7 +31,7 @@
     "@nuxtjs/web-vitals": "0.2.7",
     "@tailwindcss/typography": "0.5.20",
     "@types/google.maps": "3.67.1",
-    "@types/node": "22.20.8",
+    "@types/node": "24.19.5",
     "@yeger/vue-masonry-wall": "5.0.15",
     "autoprefixer": "10.7.1",
     "cdate": "0.0.7",
