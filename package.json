@@ -44,7 +44,7 @@
     "isbot": "5.2.8",
     "lefthook": "2.3.3",
     "nuxt": "3.21.11",
-    "nuxt-jsonld": "2.0.8",
+    "nuxt-jsonld": "3.0.0",
     "photoswipe": "5.4.4",
     "postcss": "8.5.35",
     "postcss-html": "1.7.0",

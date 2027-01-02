@@ -78,8 +78,8 @@ importers:
         specifier: 3.21.11
         version: 3.21.11(@oxc-project/types@0.159.0)(@types/node@24.19.5)(@vue/compiler-sfc@3.5.48)(acorn@8.19.2)(bare-buffer@3.7.4)(cac@6.7.14)(confbox@0.3.2)(db0@0.3.4)(dotenv@17.4.2)(esbuild@0.28.2)(eslint@9.9.1(jiti@2.7.0))(giget@3.3.2)(ioredis@5.6.0)(magicast@0.5.5)(meow@13.2.0)(optionator@0.9.4)(rollup-plugin-visualizer@7.3.0(rollup@4.71.1))(rollup@4.71.1)(srvx@0.11.22)(stylelint@16.26.1(typescript@5.8.3))(terser@5.51.4)(typescript@5.8.3)(vite@7.3.8(@types/node@24.19.5)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vue-tsc@3.4.5(typescript@5.8.3))(yaml@2.9.1)
       nuxt-jsonld:
-        specifier: 2.0.8
-        version: 2.0.8
+        specifier: 3.0.0
+        version: 3.0.0(@nuxt/schema@3.21.11)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.2)(jiti@2.7.0)(magic-string@1.5.3)(mlly@1.8.2)(oxc-parser@0.143.0)(unplugin@3.8.0(esbuild@0.28.2)(rollup@4.71.1)(vite@7.3.8(@types/node@24.19.5)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))
       photoswipe:
         specifier: 5.4.4
         version: 5.4.4
@@ -4302,8 +4302,8 @@ packages:
   nth-check@2.1.1:
     resolution: {integrity: sha512-lqjrjmaOoAnWfMmBPL+XNnynZh2+swxiX3WUE0s4yEHI6m+AwrK2UZOimIRl3X/4QctVqS8AiZjFqyOGrMXb/w==}
 
-  nuxt-jsonld@2.0.8:
-    resolution: {integrity: sha512-EnrEdh8q5TKqrY1ZaIU9xe9iqHc0bj/QR5b8BEO2ckWXIR6rHV+XxWMfdHMgGbo6fzrZTLTtlWUG2q0L7q45HQ==}
+  nuxt-jsonld@3.0.0:
+    resolution: {integrity: sha512-B5gPEFgpn4Lc0+oZIwDjoeusMTrcLM7C8A+LOpfwajGRRYUXG3HvIPF3e/2pAWB6Ygzr83ul54d1hsTfzhG35g==}
 
   nuxt@3.21.11:
     resolution: {integrity: sha512-/RlSSvx2ne/vXbeEy+ZWZ0uVgXyiadVkrK5hMx7XsDk7R6q2o4qln2JxoQqILe7K6HzbWM9/0YFS00bTRj/kEw==}
@@ -4438,6 +4438,9 @@ packages:
 
   package-manager-detector@1.10.0:
     resolution: {integrity: sha512-FlC7wr4YYRfVyk1E3u3qwi7Vh6qVvPowYkHQSDEoSKCN0o0F7w0TzNfJSBb/1rwEQbU3c96Exx/2vMYiCIx+wQ==}
+
+  package-manager-detector@1.11.0:
+    resolution: {integrity: sha512-HiGyGKQTLCkHDhTaAMMoxs72r4UeUPJrglRSTrj8QBCFcIQFJVU2jaEt2dMnZbiDFtg/ADjTjQRoXlX2uCrLEg==}
 
   parent-module@1.0.1:
     resolution: {integrity: sha512-GQ2EWRpQV8/o+Aw8YqtfZZPfNRWZYkbidE9k5rpl/hC3vtHHBfGm2Ifi6qWV+coDGkrUKZAxE3Lot5kcsRlh+g==}
@@ -5077,8 +5080,12 @@ packages:
     resolution: {integrity: sha512-42tBVwLWnaQvW5zc4HbZrTuWccECCZfBi92FDuwtqxasH+JbPB3/FOKb1m222K42R4WxuxzzMsTswfzgtSu64Q==}
     engines: {node: '>=11.0.0'}
 
-  schema-dts@1.1.5:
-    resolution: {integrity: sha512-RJr9EaCmsLzBX2NDiO5Z3ux2BVosNZN5jo0gWgsyKvxKIUL5R3swNvoorulAeL9kLB0iTSX7V6aokhla2m7xbg==}
+  schema-dts-lib@1.1.0:
+    resolution: {integrity: sha512-Nx00FDPHDimSENMznVpADeYUJDsqlMiO9wcs2S+giggNTm5+ruNkM4m9z9qCk6xUJT+ThDM3NxxpwfHfFk1G+Q==}
+    engines: {node: '>=14.0.0'}
+
+  schema-dts@2.1.0:
+    resolution: {integrity: sha512-Y/NvOvuJUZwrm+EmNqJF3M+bRufERJs1h5GJPLilUuK5D5b53ttU+XZgIjEFaAVRToh+ib+cQawFmxKC5Jt9ow==}
 
   scslre@0.3.0:
     resolution: {integrity: sha512-3A6sD0WYP7+QrjbfNA2FN3FsOaGGFoekCVgTyypy53gPxhbkCIjtO6YWgdrfM+n/8sI8JeXZOIxsHjMTNxQ4nQ==}
@@ -7298,7 +7305,7 @@ snapshots:
       klona: 2.0.6
       microdiff: 1.6.0
       nostics: 1.4.0
-      package-manager-detector: 1.10.0
+      package-manager-detector: 1.11.0
       pathe: 2.0.3
       rc9: 3.1.0
       rou3: 1.0.0
@@ -7307,6 +7314,40 @@ snapshots:
       tinyexec: 1.6.0
       tinyglobby: 0.2.17
       unctx: 3.0.1(magic-string@0.30.21)(oxc-parser@0.143.0)(unplugin@3.8.0(esbuild@0.28.2)(rollup@4.71.1)(vite@7.3.8(@types/node@24.19.5)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))
+      unrouting: 0.3.3
+      verkit: 0.5.0
+    optionalDependencies:
+      '@nuxt/schema': 3.21.11
+      confbox: 0.3.2
+      dotenv: 17.4.2
+      giget: 3.3.2
+      jiti: 2.7.0
+      mlly: 1.8.2
+      oxc-parser: 0.143.0
+    transitivePeerDependencies:
+      - magic-string
+      - unplugin
+
+  '@nuxt/kit@4.7.1(@nuxt/schema@3.21.11)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.2)(jiti@2.7.0)(magic-string@1.5.3)(mlly@1.8.2)(oxc-parser@0.143.0)(unplugin@3.8.0(esbuild@0.28.2)(rollup@4.71.1)(vite@7.3.8(@types/node@24.19.5)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))':
+    dependencies:
+      consola: 3.4.2
+      defu: 6.1.7
+      destr: 2.0.5
+      errx: 0.2.2
+      exsolve: 1.3.1
+      ignore: 7.0.19
+      klona: 2.0.6
+      microdiff: 1.6.0
+      nostics: 1.4.0
+      package-manager-detector: 1.11.0
+      pathe: 2.0.3
+      rc9: 3.1.0
+      rou3: 1.0.0
+      scule: 1.3.0
+      std-env: 4.3.0
+      tinyexec: 1.6.0
+      tinyglobby: 0.2.17
+      unctx: 3.0.1(magic-string@1.5.3)(oxc-parser@0.143.0)(unplugin@3.8.0(esbuild@0.28.2)(rollup@4.71.1)(vite@7.3.8(@types/node@24.19.5)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))
       unrouting: 0.3.3
       verkit: 0.5.0
     optionalDependencies:
@@ -10620,10 +10661,21 @@ snapshots:
     dependencies:
       boolbase: 1.0.0
 
-  nuxt-jsonld@2.0.8:
+  nuxt-jsonld@3.0.0(@nuxt/schema@3.21.11)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.2)(jiti@2.7.0)(magic-string@1.5.3)(mlly@1.8.2)(oxc-parser@0.143.0)(unplugin@3.8.0(esbuild@0.28.2)(rollup@4.71.1)(vite@7.3.8(@types/node@24.19.5)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))):
     dependencies:
-      pathe: 1.1.2
-      schema-dts: 1.1.5
+      '@nuxt/kit': 4.7.1(@nuxt/schema@3.21.11)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.2)(jiti@2.7.0)(magic-string@1.5.3)(mlly@1.8.2)(oxc-parser@0.143.0)(unplugin@3.8.0(esbuild@0.28.2)(rollup@4.71.1)(vite@7.3.8(@types/node@24.19.5)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))
+      schema-dts: 2.1.0
+    transitivePeerDependencies:
+      - '@nuxt/schema'
+      - confbox
+      - dotenv
+      - giget
+      - jiti
+      - magic-string
+      - mlly
+      - oxc-parser
+      - rolldown
+      - unplugin
 
   nuxt@3.21.11(@oxc-project/types@0.159.0)(@types/node@24.19.5)(@vue/compiler-sfc@3.5.48)(acorn@8.19.2)(bare-buffer@3.7.4)(cac@6.7.14)(confbox@0.3.2)(db0@0.3.4)(dotenv@17.4.2)(esbuild@0.28.2)(eslint@9.9.1(jiti@2.7.0))(giget@3.3.2)(ioredis@5.6.0)(magicast@0.5.5)(meow@13.2.0)(optionator@0.9.4)(rollup-plugin-visualizer@7.3.0(rollup@4.71.1))(rollup@4.71.1)(srvx@0.11.22)(stylelint@16.26.1(typescript@5.8.3))(terser@5.51.4)(typescript@5.8.3)(vite@7.3.8(@types/node@24.19.5)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vue-tsc@3.4.5(typescript@5.8.3))(yaml@2.9.1):
     dependencies:
@@ -10950,6 +11002,8 @@ snapshots:
   package-json-from-dist@1.0.1: {}
 
   package-manager-detector@1.10.0: {}
+
+  package-manager-detector@1.11.0: {}
 
   parent-module@1.0.1:
     dependencies:
@@ -11503,7 +11557,11 @@ snapshots:
 
   sax@1.6.1: {}
 
-  schema-dts@1.1.5: {}
+  schema-dts-lib@1.1.0: {}
+
+  schema-dts@2.1.0:
+    dependencies:
+      schema-dts-lib: 1.1.0
 
   scslre@0.3.0:
     dependencies:
@@ -12080,6 +12138,12 @@ snapshots:
   unctx@3.0.1(magic-string@0.30.21)(oxc-parser@0.143.0)(unplugin@3.8.0(esbuild@0.28.2)(rollup@4.71.1)(vite@7.3.8(@types/node@24.19.5)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))):
     optionalDependencies:
       magic-string: 0.30.21
+      oxc-parser: 0.143.0
+      unplugin: 3.8.0(esbuild@0.28.2)(rollup@4.71.1)(vite@7.3.8(@types/node@24.19.5)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
+
+  unctx@3.0.1(magic-string@1.5.3)(oxc-parser@0.143.0)(unplugin@3.8.0(esbuild@0.28.2)(rollup@4.71.1)(vite@7.3.8(@types/node@24.19.5)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))):
+    optionalDependencies:
+      magic-string: 1.5.3
       oxc-parser: 0.143.0
       unplugin: 3.8.0(esbuild@0.28.2)(rollup@4.71.1)(vite@7.3.8(@types/node@24.19.5)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
 
