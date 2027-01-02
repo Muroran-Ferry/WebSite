@@ -208,7 +208,7 @@ onMounted(() => {
     lightbox?.pswp?.ui?.registerElement({
       name: 'caption',
       className:
-        'absolute inset-x-0 bottom-0 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 bg-black/60 px-4 py-2 text-sm text-white',
+        'absolute inset-x-0 bottom-0 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 bg-black/80 px-4 py-2 text-sm text-white',
       appendTo: 'root',
       onInit: (element) => {
         caption.value = element;
