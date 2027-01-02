@@ -22,6 +22,15 @@ const getWholePeriod = ({ fromMuroran, fromAomori }: SeiranSuspension) => {
 };
 
 /**
+ * 運休が終わったかどうか（遅く終わる便の、最後の日の翌日から）
+ *
+ * @param today 日本時間の今日（YYYY-MM-DD）
+ */
+export const isFinished = (suspension: SeiranSuspension, today: string) => {
+  return getWholePeriod(suspension).end < today;
+};
+
+/**
  * 1/4（月）の形にする
  */
 const formatDate = (date: string) => {

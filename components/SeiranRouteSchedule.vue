@@ -21,7 +21,7 @@
         <ScheduleItem label="室蘭発" value="20:50" :centered="true" />
         <ScheduleItem label="青森着" value="翌3:50" :centered="true" />
         <ScheduleItem label="所要時間" value="7時間" :centered="true" />
-        <ScheduleItem label="運休日" value="下記参照" :centered="true" />
+        <ScheduleItem label="運休日" :value="closedDays" :centered="true" />
       </div>
     </section>
 
@@ -39,7 +39,7 @@
         <ScheduleItem label="青森発" value="10:40" :centered="true" />
         <ScheduleItem label="室蘭着" value="17:25" :centered="true" />
         <ScheduleItem label="所要時間" value="6時間45分" :centered="true" />
-        <ScheduleItem label="運休日" value="下記参照" :centered="true" />
+        <ScheduleItem label="運休日" :value="closedDays" :centered="true" />
       </div>
     </section>
 
@@ -67,7 +67,12 @@
 
 <script lang="ts" setup>
 import { seiranSuspensions } from '~/constants/seiran_suspensions';
-import { getSuspensionRows, getSuspensionTitle } from '~/utils/suspension';
+import {
+  getSuspensionRows,
+  getSuspensionTitle,
+  isFinished,
+} from '~/utils/suspension';
+import { getToday } from '~/utils/today';
 
 const notes = ref([
   '※船舶法定検査及び船体整備のため運休、並びに一部ダイヤが変更になる場合がございます。',
@@ -75,10 +80,15 @@ const notes = ref([
 ]);
 
 /**
- * 運休のお知らせ
+ * 運休のお知らせ（終わった運休は出さない）
  */
-const suspensions = seiranSuspensions.map((suspension) => ({
-  title: getSuspensionTitle(suspension),
-  rows: getSuspensionRows(suspension),
-}));
+const today = getToday();
+const suspensions = seiranSuspensions
+  .filter((suspension) => !isFinished(suspension, today))
+  .map((suspension) => ({
+    title: getSuspensionTitle(suspension),
+    rows: getSuspensionRows(suspension),
+  }));
+
+const closedDays = suspensions.length > 0 ? '下記参照' : 'なし';
 </script>

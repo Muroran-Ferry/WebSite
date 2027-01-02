@@ -1,7 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { SeiranSuspension } from '~/constants/seiran_suspensions';
-import { getSuspensionRows, getSuspensionTitle } from '~/utils/suspension';
+import {
+  getSuspensionRows,
+  getSuspensionTitle,
+  isFinished,
+} from '~/utils/suspension';
+import { getToday } from '~/utils/today';
 
 const newYear: SeiranSuspension = {
   name: '年末年始の運休',
@@ -26,6 +31,7 @@ const fromAomoriFirst: SeiranSuspension = {
 };
 
 afterEach(() => {
+  vi.useRealTimers();
   vi.unstubAllEnvs();
 });
 
@@ -97,5 +103,21 @@ describe.each(['Asia/Tokyo', 'UTC', 'America/Los_Angeles'])('%s', (tz) => {
       },
       { dates: ['2/9（火）'], fromMuroran: '運航', fromAomori: '運航' },
     ]);
+  });
+
+  it('運休は、遅く終わる便の最後の日が日本時間で終わるまで続く', () => {
+    vi.useFakeTimers();
+
+    vi.setSystemTime('2027-01-04T23:59:59+09:00');
+    expect(isFinished(newYear, getToday())).toBe(false);
+
+    vi.setSystemTime('2027-01-05T00:00:00+09:00');
+    expect(isFinished(newYear, getToday())).toBe(true);
+    expect(isFinished(inspection, getToday())).toBe(false);
+  });
+
+  it('青森発が先に終わっても、室蘭発が終わるまでは続く', () => {
+    expect(isFinished(fromAomoriFirst, '2027-02-08')).toBe(false);
+    expect(isFinished(fromAomoriFirst, '2027-02-09')).toBe(true);
   });
 });
