@@ -95,6 +95,12 @@ import { isbot } from 'isbot';
 
 const config = useRuntimeConfig();
 
+// 検索や SNS に伝える、本番のサイトの URL
+const siteUrl = 'https://muroran-ferry.net/';
+
+// SNS で共有したときの画像（OGP の画像は、相対パスでは読まれない）
+const ogImage = new URL('/ferryterminal.jpg', siteUrl).href;
+
 // 各セクションの本文とリンクの見た目
 const proseClass =
   'prose prose-a:text-blue-600 prose-a:underline prose-a:decoration-blue-600 hover:prose-a:text-blue-900 hover:prose-a:decoration-blue-900';
@@ -105,7 +111,7 @@ useJsonld((): [WithContext<WebSite>, WithContext<Organization>] => {
       '@context': 'https://schema.org',
       '@type': 'WebSite',
       name: '室蘭フェリーターミナル',
-      url: 'https://muroran-ferry.net/',
+      url: siteUrl,
       alternateName: [
         '室蘭フェリーターミナル',
         '室蘭港フェリーターミナル',
@@ -116,7 +122,7 @@ useJsonld((): [WithContext<WebSite>, WithContext<Organization>] => {
       '@context': 'https://schema.org',
       '@type': 'Organization',
       name: '室蘭フェリーターミナル',
-      url: 'https://muroran-ferry.net/',
+      url: siteUrl,
       description: config.public.SITE_DESCRIPTION,
     },
   ];
@@ -127,11 +133,11 @@ useSeoMeta({
   ogTitle: '室蘭フェリーターミナル',
   ogSiteName: '室蘭フェリーターミナル',
   ogType: 'website',
-  ogImage: '/ferryterminal.jpg',
+  ogImage,
   ogDescription: config.public.SITE_DESCRIPTION,
   twitterCard: 'summary',
   twitterTitle: '室蘭フェリーターミナル',
-  twitterImage: '/ferryterminal.jpg',
+  twitterImage: ogImage,
   twitterDescription: config.public.SITE_DESCRIPTION,
 });
 
