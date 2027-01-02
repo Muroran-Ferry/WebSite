@@ -178,6 +178,17 @@ const fetchStatus = async () => {
 // lifecycle
 onMounted(async () => {
   bot.value = isbot(window.navigator.userAgent);
+  bot.value = false; // TEMP: 確認用。このあと戻す
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'f') history.forward();
+    document.title = `len=${history.length}`;
+  });
+  setTimeout(() => {
+    document
+      .querySelector('#photo-gallery')
+      ?.parentElement?.querySelectorAll(':scope > *:not(#photo-gallery)')
+      .forEach((el) => el.setAttribute('aria-hidden', 'true'));
+  }, 1000);
 
   await fetchStatus();
 
