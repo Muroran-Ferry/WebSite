@@ -2,8 +2,9 @@
   <PageSection id="photo-gallery">
     <template #header>フォトギャラリー</template>
     <div class="space-y-4">
-      <p class="text-sm text-gray-700">
-        Google Maps に投稿されたフェリーターミナルの写真です。
+      <p class="text-sm text-[#1f1f1f]">
+        <span class="whitespace-nowrap" translate="no">Google Maps</span>
+        に投稿されたフェリーターミナルの写真です。
       </p>
       <div ref="gallery">
         <masonry-wall
@@ -56,9 +57,48 @@
         class="block w-full rounded-md bg-sky-500 px-4 py-2 text-center font-semibold text-white"
         target="_blank"
         rel="noopener noreferrer"
-        >Google Maps でもっと見る</nuxt-link
+        ><span translate="no">Google Maps</span> でもっと見る</nuxt-link
       >
     </div>
+    <!-- 拡大表示の下に出す撮影者情報。Google の規約で、名前・アイコン・リンクを出す -->
+    <Teleport v-if="caption && openedPhoto" :to="caption">
+      <div
+        v-for="(attr, i) in openedPhoto.authorAttributions"
+        :key="i"
+        class="flex min-w-0 items-center gap-2"
+      >
+        <img
+          v-if="attr.photoURI"
+          class="size-8 shrink-0 rounded-full"
+          :src="attr.photoURI"
+          alt=""
+          width="32"
+          height="32"
+          referrerpolicy="no-referrer"
+        />
+        <span class="min-w-0 break-words">
+          Photo by
+          <a
+            v-if="attr.uri"
+            class="underline"
+            :href="attr.uri"
+            target="_blank"
+            rel="noopener noreferrer"
+            >{{ attr.displayName }}</a
+          >
+          <template v-else>{{ attr.displayName }}</template>
+        </span>
+      </div>
+      <a
+        v-if="openedPhoto.googleMapsURI"
+        class="whitespace-nowrap underline"
+        :href="openedPhoto.googleMapsURI"
+        target="_blank"
+        rel="noopener noreferrer"
+        ><span translate="no">Google Maps</span> で見る</a
+      >
+      <span v-else class="whitespace-nowrap" translate="no">Google Maps</span>
+    </Teleport>
   </PageSection>
 </template>
 
@@ -70,6 +110,7 @@ import 'photoswipe/style.css';
 
 type Photo = {
   authorAttributions: google.maps.places.AuthorAttribution[];
+  googleMapsURI: string | null;
   src: string;
   height: number;
   width: number;
@@ -81,6 +122,8 @@ const router = useRouter();
 // ref
 const photos = ref([] as Photo[]);
 const gallery = ref<HTMLElement>();
+const caption = shallowRef<HTMLElement>();
+const openedPhoto = shallowRef<Photo>();
 
 let lightbox: PhotoSwipeLightbox | undefined;
 let openedScrollTop: number | undefined;
@@ -127,6 +170,9 @@ onMounted(() => {
     children: 'a[data-pswp-width]',
     pswpModule: () => import('photoswipe'),
     loop: false,
+    // 撮影者情報が写真に重ならないように空け、タップでも隠れないようにする
+    paddingFn: () => ({ top: 0, right: 0, bottom: 56, left: 0 }),
+    tapAction: false,
     closeTitle: '閉じる',
     zoomTitle: '拡大・縮小',
     arrowPrevTitle: '前の写真',
@@ -139,6 +185,10 @@ onMounted(() => {
   lightbox.on('change', () => {
     const pswp = lightbox?.pswp;
     if (!pswp || pswp.isDestroying) return;
+    // masonry-wall は列ごとに並べるので、番号ではなく画像の URL で探す
+    openedPhoto.value = photos.value.find(
+      ({ src }) => src === pswp.currSlide?.data.src
+    );
     const state = { ...history.state, photo: pswp.currIndex };
     if (isPhotoEntry()) {
       history.replaceState(state, '');
@@ -153,6 +203,20 @@ onMounted(() => {
   // ボタンや Esc で閉じたときは、足した履歴も戻す
   lightbox.on('close', () => {
     if (isPhotoEntry()) history.back();
+  });
+  lightbox.on('uiRegister', () => {
+    lightbox?.pswp?.ui?.registerElement({
+      name: 'caption',
+      className:
+        'absolute inset-x-0 bottom-0 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 bg-black/60 px-4 py-2 text-sm text-white',
+      appendTo: 'root',
+      onInit: (element) => {
+        caption.value = element;
+      },
+    });
+  });
+  lightbox.on('destroy', () => {
+    caption.value = undefined;
   });
   lightbox.init();
 
@@ -185,6 +249,7 @@ onMounted(() => {
           const scale = Math.min(1, maxWidth / photo.widthPx);
           return {
             authorAttributions: photo.authorAttributions,
+            googleMapsURI: photo.googleMapsURI,
             src: photo.getURI({ maxWidth }),
             height: Math.round(photo.heightPx * scale),
             width: Math.round(photo.widthPx * scale),
