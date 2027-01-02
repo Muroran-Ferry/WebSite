@@ -24,23 +24,17 @@
             v-for="(date, j) in week"
             :key="`${i}-${j}`"
             class="py-1 text-center"
-            :class="(date && getColor(date)) ?? ''"
+            :class="date && getColor(date)"
           >
             <span
               v-if="date"
               :class="{
-                'text-red-700':
-                  holidays
-                    .map((d) => d.toDate().toDateString())
-                    .includes(date.toDate().toDateString()) ||
-                  date.toDate().getDay() === 0,
-                'text-blue-700': date.toDate().getDay() === 6,
-                'rounded-sm ring-4 ring-white/80 ring-offset-2':
-                  date.toDate().toDateString() ===
-                  today.toDate().toDateString(),
+                'text-red-700': holidays.includes(date) || j === 0,
+                'text-blue-700': j === 6,
+                'rounded-sm ring-4 ring-white/80 ring-offset-2': date === today,
               }"
             >
-              {{ date.format('D') }}
+              {{ Number(date.slice(8)) }}
             </span>
           </td>
         </tr>
@@ -50,79 +44,30 @@
 </template>
 
 <script lang="ts" setup>
-import { cdate } from 'cdate';
-
 import { priceClasses } from '~/constants/price_classes';
 import type { PriceSchedule } from '~/schemas/price_schedule_schema';
+import { findPriceClass, getWeeks } from '~/utils/price_calendar';
 import { getToday } from '~/utils/today';
 
 interface Props {
   priceSchedules: PriceSchedule[];
-  startDate: cdate.CDate;
-  endDate: cdate.CDate;
-  month: cdate.CDate;
-  holidays: cdate.CDate[];
+  startDate: string;
+  endDate: string;
+  month: string;
+  holidays: string[];
 }
 
 const props = withDefaults(defineProps<Props>(), {});
 
-const calendar = computed(() => {
-  const calendar = [] as cdate.CDate[];
-  let date = props.month.startOf('month');
-  while (date <= props.month.endOf('month')) {
-    calendar.push(date);
-    date = date.next('day');
-  }
-  return calendar;
-});
+const weeks = computed(() => getWeeks(props.month));
 
-const weeks = computed(() => {
-  const weeks = [] as (cdate.CDate | undefined)[][];
-  let week = [] as (cdate.CDate | undefined)[];
-  calendar.value.forEach((date) => {
-    week[date.toDate().getDay()] = date;
-    if (date.toDate().getDay() === 6) {
-      weeks.push(week);
-      week = [];
-    }
-  });
-  if (week.length > 0) {
-    if (week.length < 7) {
-      for (let i = week.length; i < 7; i++) {
-        week[i] = undefined;
-      }
-    }
-    weeks.push(week);
-  }
-  return weeks;
-});
+const today = computed(() => getToday());
 
-const today = computed(() => {
-  return cdate(getToday());
-});
-
-const findPriceClass = (date: cdate.CDate) => {
-  if (props.startDate.toDate().getTime() > date.toDate().getTime()) {
+const getColor = (date: string) => {
+  if (date < props.startDate || props.endDate < date) {
     return undefined;
   }
-  if (props.endDate.toDate().getTime() < date.toDate().getTime()) {
-    return undefined;
-  }
-  const priceSchedule = props.priceSchedules.find((priceSchedule) => {
-    return (
-      cdate(priceSchedule.startDate).startOf('day') <= date &&
-      date <= cdate(priceSchedule.endDate).endOf('day')
-    );
-  });
-
-  if (!priceSchedule) {
-    return undefined;
-  }
-  return priceSchedule.priceClass;
-};
-
-const getColor = (date: cdate.CDate) => {
-  const priceClass = findPriceClass(date);
+  const priceClass = findPriceClass(date, props.priceSchedules);
   return priceClasses.find(({ id }) => id === priceClass)?.bg;
 };
 </script>

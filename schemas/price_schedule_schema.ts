@@ -1,8 +1,10 @@
 import { z } from 'zod';
 
+import { dateStringSchema } from './date_string_schema';
+
 export const priceScheduleSchema = z.object({
-  startDate: z.coerce.date(),
-  endDate: z.coerce.date(),
+  startDate: dateStringSchema,
+  endDate: dateStringSchema,
   priceClass: z.string(),
 });
 
