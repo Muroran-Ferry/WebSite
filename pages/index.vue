@@ -70,36 +70,21 @@
     </div>
 
     <EventCampaigns class="not-prose" />
-    <RouteSchedules
-      class="prose mb-6 prose-a:text-blue-600 prose-a:underline prose-a:decoration-blue-600 hover:prose-a:text-blue-900 hover:prose-a:decoration-blue-900"
-    />
-    <FacilityInformation
-      class="prose mb-6 prose-a:text-blue-600 prose-a:underline prose-a:decoration-blue-600 hover:prose-a:text-blue-900 hover:prose-a:decoration-blue-900"
-    />
-    <LazyAccessInformation
-      class="prose mb-6 prose-a:text-blue-600 prose-a:underline prose-a:decoration-blue-600 hover:prose-a:text-blue-900 hover:prose-a:decoration-blue-900"
-    />
-    <LazyBoardingReservation
-      class="prose mb-6 prose-a:text-blue-600 prose-a:underline prose-a:decoration-blue-600 hover:prose-a:text-blue-900 hover:prose-a:decoration-blue-900"
-    />
-    <LazyBoardingGuide
-      class="prose mb-6 prose-a:text-blue-600 prose-a:underline prose-a:decoration-blue-600 hover:prose-a:text-blue-900 hover:prose-a:decoration-blue-900"
-    />
-    <LazyTicketPrice
-      class="prose mb-6 prose-a:text-blue-600 prose-a:underline prose-a:decoration-blue-600 hover:prose-a:text-blue-900 hover:prose-a:decoration-blue-900"
-    />
-    <LazyTouristInformation
-      class="prose mb-6 prose-a:text-blue-600 prose-a:underline prose-a:decoration-blue-600 hover:prose-a:text-blue-900 hover:prose-a:decoration-blue-900"
-    />
+    <RouteSchedules class="mb-6" :class="proseClass" />
+    <FerryInformation class="mb-6" :class="proseClass" />
+    <FacilityInformation class="mb-6" :class="proseClass" />
+    <LazyAccessInformation class="mb-6" :class="proseClass" />
+    <LazyBoardingReservation class="mb-6" :class="proseClass" />
+    <LazyBoardingGuide class="mb-6" :class="proseClass" />
+    <LazyTicketPrice class="mb-6" :class="proseClass" />
+    <LazyTouristInformation class="mb-6" :class="proseClass" />
 
     <ClientOnly>
       <LazyGooglePlacesPhotos v-if="!bot" />
     </ClientOnly>
 
     <div class="bg-sky-500 pb-8">
-      <LazyContactInformation
-        class="prose prose-a:text-blue-600 prose-a:underline prose-a:decoration-blue-600 hover:prose-a:text-blue-900 hover:prose-a:decoration-blue-900"
-      />
+      <LazyContactInformation :class="proseClass" />
     </div>
   </div>
 </template>
@@ -107,10 +92,12 @@
 <script lang="ts" setup>
 import type { WebSite, Organization, WithContext } from 'schema-dts';
 import { isbot } from 'isbot';
-import { seiranStatus } from '~/schemas/seiran_status';
-import type { SeiranStatus } from '~/schemas/seiran_status';
 
 const config = useRuntimeConfig();
+
+// 各セクションの本文とリンクの見た目
+const proseClass =
+  'prose prose-a:text-blue-600 prose-a:underline prose-a:decoration-blue-600 hover:prose-a:text-blue-900 hover:prose-a:decoration-blue-900';
 
 useJsonld((): [WithContext<WebSite>, WithContext<Organization>] => {
   return [
@@ -148,49 +135,11 @@ useSeoMeta({
   twitterDescription: config.public.SITE_DESCRIPTION,
 });
 
-// refs
-const status = ref({
-  loading: false,
-  data: null as SeiranStatus | null,
-});
-
-const timer = ref<number | null>(null);
+const status = useSeiranStatus();
 
 const bot = ref(true);
 
-// methods
-const fetchStatus = async () => {
-  try {
-    status.value.loading = true;
-    const data = await $fetch('/api/seiran-status');
-    status.value.data = seiranStatus.parse(data);
-  } catch (error) {
-    status.value.data = null;
-    console.error(error);
-  } finally {
-    status.value.loading = false;
-  }
-};
-
-// lifecycle
-onMounted(async () => {
+onMounted(() => {
   bot.value = isbot(window.navigator.userAgent);
-
-  await fetchStatus();
-
-  if (!timer.value) {
-    timer.value = window.setInterval(
-      async () => {
-        await fetchStatus();
-      },
-      1000 * 60 * 2
-    );
-  }
-});
-
-onUnmounted(() => {
-  if (timer.value) {
-    window.clearInterval(timer.value);
-  }
 });
 </script>

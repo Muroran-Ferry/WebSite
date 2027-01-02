@@ -18,7 +18,6 @@
         :month="month"
         :start-date="startDate"
         :end-date="endDate"
-        :color="color"
         :holidays="holidays"
       />
     </div>
@@ -47,9 +46,6 @@ interface Props {
   priceSchedules: PriceSchedule[];
   startDate: cdate.CDate;
   endDate: cdate.CDate;
-  color: {
-    [key: string]: string;
-  };
 }
 
 const props = withDefaults(defineProps<Props>(), {});
@@ -61,25 +57,14 @@ const props = withDefaults(defineProps<Props>(), {});
 const isOmitted = ref(true);
 
 // fetch
-const { data, status } = await useLazyFetch('/api/holidays');
+const { items } = await useSiteData('/api/holidays', holidaySchema, '祝日');
 
 // computed
 /**
- * 休日（サイト内の移動では、データが届く前に表示が始まる）
+ * 休日
  */
 const holidays = computed((): cdate.CDate[] => {
-  if (!data.value && ['idle', 'pending'].includes(status.value)) {
-    return [];
-  }
-
-  const result = holidaySchema.array().safeParse(data.value);
-  if (!result.success) {
-    console.error(result.error);
-    return [];
-  }
-  return result.data.map((holiday) => {
-    return cdate(holiday.date);
-  });
+  return items.value.map((holiday) => cdate(holiday.date));
 });
 
 /**

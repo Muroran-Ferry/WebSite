@@ -16,7 +16,7 @@
 
       <div class="max-w-4xl gap-y-2 sm:flex sm:justify-between sm:gap-x-2">
         <ScheduleItem label="便名 (船舶)" :centered="false">
-          2 (ブルーグレイス)
+          2 (<a href="#ferry">ブルーグレイス</a>)
         </ScheduleItem>
         <ScheduleItem label="室蘭発" value="20:50" :centered="true" />
         <ScheduleItem label="青森着" value="翌3:50" :centered="true" />
@@ -34,7 +34,7 @@
       </p>
       <div class="max-w-4xl gap-y-2 sm:flex sm:justify-between sm:gap-x-2">
         <ScheduleItem label="便名 (船舶)" :centered="false">
-          1 (ブルーグレイス)
+          1 (<a href="#ferry">ブルーグレイス</a>)
         </ScheduleItem>
         <ScheduleItem label="青森発" value="10:40" :centered="true" />
         <ScheduleItem label="室蘭着" value="17:25" :centered="true" />
@@ -66,6 +66,9 @@
 </template>
 
 <script lang="ts" setup>
+import { seiranSuspensions } from '~/constants/seiran_suspensions';
+import { getSuspensionRows, getSuspensionTitle } from '~/utils/suspension';
+
 const notes = ref([
   '※船舶法定検査及び船体整備のため運休、並びに一部ダイヤが変更になる場合がございます。',
   '※運航船舶は予告なく変更する場合がありますのでご了承ください。',
@@ -73,39 +76,9 @@ const notes = ref([
 
 /**
  * 運休のお知らせ
- *
- * 出典: 津軽海峡フェリー「室蘭～青森航路 時刻表」（2026年12月26日確認）
- * https://www.tsugarukaikyo.co.jp/service/timetable/muroran-aomori/
  */
-const suspensions = [
-  {
-    title: '年末年始の運休（2026年12月29日～2027年1月4日）',
-    rows: [
-      { dates: ['12/29（火）'], fromMuroran: '運休', fromAomori: '運航' },
-      {
-        dates: ['12/30（水）', '～1/3（日）'],
-        fromMuroran: '運休',
-        fromAomori: '運休',
-      },
-      { dates: ['1/4（月）'], fromMuroran: '運航', fromAomori: '運休' },
-      { dates: ['1/5（火）'], fromMuroran: '運航', fromAomori: '運航' },
-    ],
-  },
-  {
-    title: '船舶法定検査による運休（2027年3月28日～4月9日）',
-    rows: [
-      { dates: ['3/28（日）'], fromMuroran: '運休', fromAomori: '運航' },
-      {
-        dates: ['3/29（月）', '～4/9（金）'],
-        fromMuroran: '運休',
-        fromAomori: '運休',
-      },
-      {
-        dates: ['4/10（土）'],
-        fromMuroran: '運航',
-        fromAomori: '運航（10:45発）',
-      },
-    ],
-  },
-];
+const suspensions = seiranSuspensions.map((suspension) => ({
+  title: getSuspensionTitle(suspension),
+  rows: getSuspensionRows(suspension),
+}));
 </script>

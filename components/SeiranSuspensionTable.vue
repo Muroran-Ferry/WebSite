@@ -34,9 +34,11 @@
 </template>
 
 <script lang="ts" setup>
+import type { SuspensionRow } from '~/utils/suspension';
+
 interface Props {
   title: string;
-  rows: { dates: string[]; fromMuroran: string; fromAomori: string }[];
+  rows: SuspensionRow[];
 }
 
 defineProps<Props>();

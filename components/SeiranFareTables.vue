@@ -1,12 +1,7 @@
 <template>
   <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
     <div class="space-y-4">
-      <header
-        class="flex flex-wrap items-center justify-between border-b-2 border-sky-500 px-4 py-2 text-gray-900"
-      >
-        <h5 class="text-base font-semibold leading-6">旅客運賃</h5>
-        <div class="ml-auto text-sm">単位：円（消費税率・10%内税）</div>
-      </header>
+      <FareHeading title="旅客運賃" show-unit />
 
       <div>
         <ul class="text-sm">
@@ -20,34 +15,19 @@
       </div>
 
       <div>
-        <header
-          class="flex flex-wrap items-center justify-between bg-gray-100 px-4 py-2"
-        >
-          <h6 class="text-sm font-semibold leading-5">大人</h6>
-          <div class="text-xs">（12歳以上）</div>
-        </header>
+        <FareSubheading title="大人" note="（12歳以上）" />
 
         <FareClassTable :rows="fare.adult" />
       </div>
 
       <div>
-        <header
-          class="flex flex-wrap items-center justify-between bg-gray-100 px-4 py-2"
-        >
-          <h6 class="text-sm font-semibold leading-5">小児</h6>
-          <div class="text-xs">（6歳以上12歳未満）</div>
-        </header>
+        <FareSubheading title="小児" note="（6歳以上12歳未満）" />
 
         <div class="mt-4 text-sm">大人運賃の半額 ※10円未満の端数は四捨五入</div>
       </div>
 
       <div>
-        <header
-          class="flex flex-wrap items-center justify-between bg-gray-100 px-4 py-2"
-        >
-          <h6 class="text-sm font-semibold leading-5">幼児</h6>
-          <div class="text-xs">（6歳未満）</div>
-        </header>
+        <FareSubheading title="幼児" note="（6歳未満）" />
 
         <div class="mt-4 text-sm">
           <ul>
@@ -61,11 +41,7 @@
       </div>
 
       <div>
-        <header
-          class="flex flex-wrap items-center justify-between bg-gray-100 px-4 py-2"
-        >
-          <h6 class="text-sm font-semibold leading-5">ドライバー差額</h6>
-        </header>
+        <FareSubheading title="ドライバー差額" />
 
         <FareClassTable :rows="fare.driverUpgrade" />
 
@@ -77,11 +53,7 @@
       </div>
 
       <div>
-        <header
-          class="flex flex-wrap items-center justify-between bg-gray-100 px-4 py-2"
-        >
-          <h6 class="text-sm font-semibold leading-5">学生割引</h6>
-        </header>
+        <FareSubheading title="学生割引" />
 
         <FareClassTable :rows="fare.student" />
 
@@ -91,11 +63,7 @@
       </div>
 
       <div>
-        <header
-          class="flex flex-wrap items-center justify-between bg-gray-100 px-4 py-2"
-        >
-          <h6 class="text-sm font-semibold leading-5">その他</h6>
-        </header>
+        <FareSubheading title="その他" />
 
         <table class="mb-0 mt-4 w-full text-sm">
           <tbody>
@@ -109,14 +77,7 @@
     </div>
     <div class="space-y-6">
       <div class="space-y-4">
-        <header
-          class="flex flex-wrap items-center justify-between border-b-2 border-sky-500 px-4 py-2 text-gray-900"
-        >
-          <h5 class="text-base font-semibold leading-6">
-            車輌運賃（小型車以上）
-          </h5>
-          <div class="ml-auto text-sm">単位：円（消費税率・10%内税）</div>
-        </header>
+        <FareHeading title="車輌運賃（小型車以上）" show-unit />
 
         <FareClassTable heading="区分" :rows="fare.vehicle">
           <tr>
@@ -159,12 +120,7 @@
       </div>
 
       <div class="space-y-4">
-        <header
-          class="flex flex-wrap items-center justify-between border-b-2 border-sky-500 px-4 py-2 text-gray-900"
-        >
-          <h5 class="text-base font-semibold leading-6">特殊手荷物運賃</h5>
-          <div class="ml-auto text-sm">単位：円（消費税率・10%内税）</div>
-        </header>
+        <FareHeading title="特殊手荷物運賃" show-unit />
 
         <FareClassTable heading="区分" :rows="fare.specialBaggage" />
 
@@ -177,12 +133,7 @@
       </div>
 
       <div class="space-y-4">
-        <header
-          class="flex flex-wrap items-center justify-between border-b-2 border-sky-500 px-4 py-2 text-gray-900"
-        >
-          <h5 class="text-base font-semibold leading-6">その他運賃・料金</h5>
-          <div class="ml-auto text-sm">単位：円（消費税率・10%内税）</div>
-        </header>
+        <FareHeading title="その他運賃・料金" show-unit />
 
         <FareFeeTable :rows="fare.baggage" />
 
