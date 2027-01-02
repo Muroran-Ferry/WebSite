@@ -20,7 +20,7 @@
             class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3 sm:items-stretch"
             :price-schedules="priceSchedules"
           />
-          <p v-else-if="!isLoading && status !== 'pending'">
+          <p v-else-if="!isLoading">
             A〜C期間の日程を表示できませんでした。ご乗船日がどの期間にあたるかは、
             <a
               href="https://www.tsugarukaikyo.co.jp/service/fare/muroran-aomori/"
@@ -182,33 +182,14 @@ import { cdate } from 'cdate';
 
 import { seiranFares } from '~/constants/seiran_fares';
 import { priceScheduleSchema } from '~/schemas/price_schedule_schema';
-import type { PriceSchedule } from '~/schemas/price_schedule_schema';
 import { getToday } from '~/utils/today';
 
-const { data, status } = await useLazyFetch('/api/seiran-price-schedules');
-
-/**
- * 読み込み中かどうか（サイト内の移動では、データが届く前に表示が始まる）
- */
-const isLoading = computed(() => {
-  return !data.value && ['idle', 'pending'].includes(status.value);
-});
-
-/**
- * A〜C期間の日程
- */
-const priceSchedules = computed((): PriceSchedule[] => {
-  if (isLoading.value) {
-    return [];
-  }
-
-  const result = priceScheduleSchema.array().safeParse(data.value);
-  if (!result.success) {
-    console.error('A〜C期間の日程の取得に失敗しました:', result.error);
-    return [];
-  }
-  return result.data;
-});
+// A〜C期間の日程
+const { items: priceSchedules, isLoading } = await useSiteData(
+  '/api/seiran-price-schedules',
+  priceScheduleSchema,
+  'A〜C期間の日程'
+);
 
 const maxPriceScheduleEndDate = computed(() => {
   if (priceSchedules.value.length === 0) {
