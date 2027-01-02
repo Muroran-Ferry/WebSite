@@ -49,7 +49,7 @@ This is a Nuxt 3-based website for the Muroran Ferry Terminal (室蘭フェリ�
 #### Components Architecture
 
 - **Layout Components**: `SiteHeader`, `SiteFooter`, `PageSection`, `ReversePageSection`
-- **Ferry Schedule Components**: `RouteSchedules`, `SeiranRouteSchedule`, `MiyaranRouteSchedule`, `ScheduleItem`
+- **Ferry Schedule Components**: `RouteSchedules`, `SeiranRouteSchedule`, `MiyaranRouteSchedule`, `ScheduleItem`, `FerryInformation`
 - **Status & Announcements**: `SeiranStatus`, `AnnouncementList`, `AnnouncementItem`
 - **Pricing Components**: `TicketPrice`, `PriceClassCalendar`, `SeiranPriceSchedule`
 - **Information Sections**: `FacilityInformation`, `AccessInformation`, `BoardingGuide`, `TouristInformation`
