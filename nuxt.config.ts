@@ -26,6 +26,8 @@ export default defineNuxtConfig({
       compilerOptions: {
         // import しなくても使える型（google.maps.places など）
         types: ['google.maps'],
+        // 配列の要素を取り出すたびに undefined の確認を求める Nuxt 4 の既定は、使わない
+        noUncheckedIndexedAccess: false,
       },
     },
   },
@@ -35,8 +37,6 @@ export default defineNuxtConfig({
     // https://eslint.nuxt.com/packages/module
     '@nuxt/eslint',
 
-    '@nuxt/devtools',
-    '@nuxtjs/web-vitals',
     'nuxt-jsonld',
 
     // Nuxt Image
@@ -77,17 +77,10 @@ export default defineNuxtConfig({
 
   eslint: {},
 
-  webVitals: {
-    // provider: '', // auto detectd
-    debug: false,
-    disabled: false,
-  },
-
   vite: {
     plugins: [
       // Output webpack-stats.json file
       // https://relative-ci.com/documentation/guides/bundle-stats/vite
-      // @ts-expect-error プラグインの型が、rollup 4.71 の型と合っていない（動作には影響しない）
       webpackStatsPlugin(),
     ],
   },
